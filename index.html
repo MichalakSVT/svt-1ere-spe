@@ -242,7 +242,7 @@ html.th-sombre .lesson b{background:rgba(255,205,70,.2)}
 .lb-bar span{font-size:.82rem;opacity:.8;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;padding:0 10px 14px}
 .lb-scroll img{margin:auto;max-width:100%;max-height:100%;background:#fff;border-radius:6px;cursor:zoom-in;width:auto;height:auto}
-.lb-scroll img.z{max-width:none;max-height:none;cursor:zoom-out}
+.lb-scroll img.z{max-width:none;max-height:none;cursor:zoom-out;flex-shrink:0}
 .facts{margin:0;padding-left:20px}
 .facts li{font-family:var(--serif);font-size:.98rem;line-height:1.6;margin:3px 0}
 .aside .src{font-size:.8rem;color:var(--muted);margin-top:6px}
@@ -1048,6 +1048,15 @@ html.th-sombre .act2,html.th-sombre .vw-in{--frs:color-mix(in srgb,var(--fr) 12%
 .fm-box p,.fm-types p,.fm-etapes li,.mc2-d,.ml-crd,.ml-note2,.ml-lead,.ab-2 li,.ab-b li,.vw-poste li,.st-b p,.ab-row p,.ab-suite p,.ab-cherche,.mf-lead,.ct-save p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .mc2-d,.ml-crd{display:block;width:100%}
 html.sp-wide .fm-box p,html.sp-wide .fm-types p,html.sp-wide .fm-etapes li,html.sp-wide .mc2-d,html.sp-wide .ml-crd,html.sp-wide .ml-note2,html.sp-wide .ml-lead,html.sp-wide .ab-2 li,html.sp-wide .ab-b li,html.sp-wide .ab-b p,html.sp-wide .vw-poste li,html.sp-wide .st-b p,html.sp-wide .ab-row p,html.sp-wide .ab-suite p,html.sp-wide .ab-cherche,html.sp-wide .fm-lead{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+/* Exemples des fiches méthode : plus grands sur téléphone, dans une bande qui défile */
+.fm-cap-t{display:none}
+@media (max-width:640px){
+  .fm-fig{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-left:calc(-1 * clamp(14px,3vw,30px));margin-right:calc(-1 * clamp(14px,3vw,30px));padding:0 clamp(14px,3vw,30px)}
+  .fm-fig img{width:640px;max-width:none}
+  .fm-fig figcaption{position:sticky;left:0;width:calc(100vw - 2 * clamp(14px,3vw,30px) - 32px);text-align:left}
+  .fm-cap-o{display:none}.fm-cap-t{display:inline}
+}
+.lb-scroll{cursor:pointer}
 </style>
 </head>
 <body>
@@ -3614,6 +3623,8 @@ function openLb(src, alt){
     b.onclick = function(){ var z = b.dataset.z; if (z === 'x') return closeLb(); lvl = Math.max(0, Math.min(LB_W.length - 1, lvl + (+z))); apply(); };
   });
   im.onclick = function(){ lvl = lvl >= LB_W.length - 1 ? 0 : lvl + 1; apply(); };
+  lbEl.addEventListener('click', function(e){ if (e.target === lbEl || e.target.classList.contains('lb-scroll') || e.target.classList.contains('lb-bar')) closeLb(); });
+  if (window.innerWidth < 640){ lvl = 1; apply(); }
   document.body.appendChild(lbEl);
 }
 document.addEventListener('click', function(e){
@@ -4251,7 +4262,7 @@ function renderFicheFM(m){
     + '<p class="fm-lead">' + F.intro + '</p>'
     + '<h2 class="fm-h">Critères de réussite à maîtriser</h2>' + cr
     + '<div class="fm-duo">' + F.enc.map(function(e){ return boite(e[0], 's', e[1], e[2]); }).join('') + '</div>'
-    + '<figure class="fm-fig"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FM_EX[m.id]()) + '" alt="' + esc(F.alt) + '" data-zoom tabindex="0" role="button"><figcaption>Touche l\'exemple pour l\'agrandir.</figcaption></figure>'
+    + '<figure class="fm-fig"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FM_EX[m.id]()) + '" alt="' + esc(F.alt) + '" data-zoom tabindex="0" role="button"><figcaption><span class="fm-cap-o">Touche l\'exemple pour l\'agrandir.</span><span class="fm-cap-t">Fais glisser l\'exemple sur le côté, ou touche-le pour l\'agrandir.</span></figcaption></figure>'
     + (fmOk('t') ? boite(F.fin[0], 't', F.fin[1], '<div class="fm-types">' + F.fin[2].map(function(x){ return '<div>' + FM_MINI[x[0]] + '<div><h4>' + esc(x[1]) + '</h4><p>' + esc(x[2]) + '</p></div></div>'; }).join('') + '</div>') : '')
     + '</div>';
 }
