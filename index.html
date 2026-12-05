@@ -275,6 +275,7 @@ html.th-sombre .lesson b{background:rgba(255,205,70,.2)}
 .bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;max-width:620px;margin:0 auto 16px}
 .bar > i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .4s var(--ease)}
 .scene{perspective:1400px;max-width:620px;margin:0 auto;touch-action:pan-y}
+html{overflow-x:clip}
 .flash{position:relative;width:100%;height:clamp(250px,50vw,340px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .6s var(--ease);cursor:pointer}
 .flash.flipped{transform:rotateY(180deg)}
 .flash.in{animation:slin .35s var(--ease)}
@@ -2262,7 +2263,7 @@ var NIVEAUX = [
      suite: "Où, en profondeur, la vitesse des ondes change-t-elle, et qu'est-ce que cela révèle de la structure du globe ?"
     },
     {
-     type: "TP", tag: "TP", titre: "La croûte et la lithosphère",
+     type: "TP", tag: "TP 1", titre: "La croûte et la lithosphère",
      doc: {
       intro: "Dans l'activité 2, on a vu que la vitesse des ondes sismiques change selon les roches qu'elles traversent. Les sismologues s'en servent pour « voir » sous nos pieds. Dans ce TP, on utilise de vrais séismes enregistrés dans les Alpes et des mesures faites sous un océan et sous un continent pour découvrir ce qui se trouve sous la surface.",
       cherche: "On cherche à distinguer la croûte et la lithosphère, et à comparer leur épaisseur sous les continents et sous les océans.",
@@ -2296,6 +2297,86 @@ var NIVEAUX = [
       }],
       ["Choix de la présentation et conclusion", "Un tableau permet de comparer rapidement des valeurs ; un schéma en coupe à l'échelle montre que la croûte n'est qu'une partie de la lithosphère. La croûte et la lithosphère sont deux enveloppes différentes : la croûte est limitée par le Moho (changement de roche) ; la lithosphère comprend la croûte et la partie supérieure du manteau, et elle est limitée par la zone de moindre vitesse, sans changement de roche. Toutes deux sont plus minces sous les océans que sous les continents."]
      ]
+    },
+    {
+     type: "Activité", tag: "Activité 3", titre: "La température en profondeur",
+     doc: {
+      intro: "La température augmente avec la profondeur, mais pas au même rythme jusqu'au centre de la Terre. Pour décrire cette évolution, les géologues tracent un géotherme : une courbe qui indique la température en fonction de la profondeur.",
+      cherche: "On cherche à décrire comment la température évolue en profondeur et à relier cette évolution aux propriétés des roches.",
+      consigne: "À l'aide des documents, expliquer comment la température évolue de la surface jusqu'au centre de la Terre, et pourquoi les ondes sismiques ralentissent dans la LVZ. Votre réponse doit contenir : une description de l'évolution de la température en profondeur ; une explication argumentée."
+     },
+     resume: "Après un calcul à partir du forage KTB, on a exploité le géotherme jusqu'au centre de la Terre, la comparaison entre le géotherme et la température de début de fusion de la péridotite, et des expériences de chauffage de l'olivine sous pression, pour décrire l'évolution de la température en profondeur et expliquer le ralentissement des ondes dans la LVZ.",
+     retenir: [
+      "La température augmente avec la profondeur : le géotherme est très pentu dans la lithosphère, puis beaucoup moins dans le manteau.",
+      "Vers 100 à 200 km, la péridotite approche de son début de fusion : l'olivine devient moins rigide et les ondes ralentissent dans la LVZ."
+     ],
+     etapes: [
+      ["Le gradient ne reste pas constant", "Calcul fait en classe (forage KTB) : avec un gradient d'environ 29 °C/km, il ferait environ 185 000 °C au centre de la Terre, contre environ 5 800 °C estimés. Le gradient géothermique ne reste donc pas constant jusqu'au centre de la Terre."],
+      ["Décrire l'évolution de la température en profondeur", "La température augmente très vite dans la lithosphère, puis très lentement dans le manteau.", {
+        entetes: ["", "Température", "Épaisseur", "Augmentation"],
+        lignes: [
+         ["Lithosphère", "de 15 °C à 1 300 °C environ", "100 km", "≈ 13 °C/km"],
+         ["Manteau", "de 1 300 °C à 2 400 °C environ", "2 600 km", "≈ 0,4 °C/km"]
+        ]
+      }],
+      ["Expliquer le ralentissement des ondes dans la LVZ", "Entre 100 et 200 km, le géotherme est le plus proche de la température de début de fusion de la péridotite (écart d'environ 200 °C, contre plus de 400 °C à 50 km). La température y dépasse 1 300 °C : les grains d'olivine glissent les uns contre les autres, et un peu de liquide peut apparaître entre eux. La péridotite devient moins rigide ; or les ondes sont plus lentes dans une roche moins rigide : elles ralentissent. Le haut de cette zone correspond à peu près à l'isotherme 1 300 °C, base de la lithosphère."]
+     ],
+     suite: "À une profondeur donnée, la température du manteau est-elle la même partout ?"
+    },
+    {
+     type: "Activité", tag: "Activité 4", titre: "La tomographie sismique",
+     doc: {
+      intro: "Le géotherme de l'activité précédente indique une température pour chaque profondeur. Pour savoir si elle est la même partout, les sismologues comparent les temps de trajet de très nombreuses ondes sismiques, enregistrées par des stations du monde entier : c'est la tomographie sismique.",
+      cherche: "On cherche à savoir si, à une profondeur donnée, la température du manteau est la même partout.",
+      consigne: "À l'aide des documents, montrer que la température du manteau n'est pas la même partout à une profondeur donnée et que le géotherme de l'activité précédente n'est qu'une moyenne. Votre réponse doit contenir : une description des documents ; une comparaison des deux coupes ; une conclusion argumentée."
+     },
+     resume: "À partir du principe de la tomographie sismique et de deux coupes du manteau, l'une sous le Japon, l'autre sous la Polynésie française, on a comparé la vitesse des ondes à une même profondeur pour savoir si la température du manteau est la même partout.",
+     retenir: [
+      "La tomographie sismique compare la vitesse des ondes à une vitesse moyenne : les anomalies négatives (rouge) signalent des zones chaudes, les anomalies positives (bleu) des zones froides.",
+      "Sous le Japon, une bande froide plonge ; sous Tahiti, une zone chaude remonte : le manteau n'a pas la même température partout."
+     ],
+     etapes: [
+      ["Lire le code couleur", "Une zone rouge (anomalie négative) est une zone où les ondes vont moins vite que la moyenne : les roches y sont moins rigides, donc plus chaudes. Une zone bleue (anomalie positive) est une zone plus froide que la moyenne."],
+      ["Décrire et comparer les deux coupes", "Sous le Japon, une bande bleue (froide) part de la surface côté Pacifique et plonge vers l'ouest jusqu'à environ 600 km, puis s'étale sous la mer du Japon ; des zones rouges se trouvent au-dessus. Sous Tahiti, une large zone rouge (chaude) s'étend de la surface jusqu'à la base du manteau. Les anomalies restent faibles, de l'ordre de 1 à 2 %."],
+      ["Conclure", "À une même profondeur, la vitesse des ondes, donc la température, varie d'un endroit à l'autre (par exemple à 400 km : zone froide sous la mer du Japon, zone chaude sous Tahiti). Le géotherme ne donne qu'une température moyenne à chaque profondeur : le manteau présente des hétérogénéités thermiques."]
+     ],
+     suite: "Les ondes sismiques traversent-elles toute la Terre, et que révèlent-elles de sa structure profonde ?"
+    },
+    {
+     type: "TP", tag: "TP 2", titre: "La structure profonde de la Terre",
+     doc: {
+      intro: "Lors d'un grand séisme, les ondes sismiques sont enregistrées par des stations réparties sur toute la planète. Toutes reçoivent-elles les ondes P et S ? Dans ce TP, vous exploitez les enregistrements d'un séisme réel avec Tectoglob3D, puis vous construisez un modèle pour expliquer vos observations.",
+      cherche: "On cherche à savoir si toutes les stations reçoivent les ondes sismiques et ce que cela révèle de l'intérieur de la Terre.",
+      consigne: "À l'aide de Tectoglob3D, puis de votre modèle, décrire où arrivent les ondes P et S à la surface de la Terre, puis expliquer ce que cela révèle de sa structure profonde. Votre compte rendu doit contenir : vos résultats obtenus avec Tectoglob3D (captures d'écran) ; un schéma légendé de votre montage et vos observations ; une limite de votre modèle ; une conclusion qui répond au problème.",
+      postes: [
+       {titre: "Étape 1 : Exploiter les enregistrements d'un séisme (Tectoglob3D)",
+        materiel: ["1 ordinateur avec le logiciel Tectoglob3D", "les fichiers stationsS.csv et stationsP.csv", "le document sur le modèle PREM"],
+        faire: ["Cliquer sur la loupe (en haut à droite du globe) : saisir la latitude (−2,2) et la longitude (−77) de l'épicentre du séisme Pérou – Équateur (2019), cocher « Ajouter un repère » et le nommer « Épicentre ».", "Menu « Fichier / Importer / Importer une liste de points » : ouvrir le fichier stationsS.csv. Chaque point est une station qui a enregistré les ondes S directes.", "Menu « Actions / Ajouter/gérer objet / Cercles de distances » : double-cliquer sur l'épicentre, puis régler le rayon du cercle pour délimiter les stations. Relever ce rayon et faire une capture d'écran.", "Recommencer avec le fichier stationsP.csv (jaune : ondes P directes ; cyan : ondes P réfractées). Tracer les cercles nécessaires, relever leurs rayons et faire une capture d'écran.", "Menu « Fichier / Charger des sismogrammes » : choisir le séisme Pérou / Équateur 2019, puis « Sismogrammes / Projeter les stations sur une coupe du globe ». Observer les trajets des ondes P, puis des ondes S. Faire une capture d'écran.", "Avec le curseur et le modèle PREM, relever la profondeur de la limite qui modifie les trajets des ondes."]},
+       {titre: "Étape 2 : Construire un modèle",
+        materiel: ["1 grand cristallisoir et 1 bécher en plastique de 200 mL", "de l'eau, du lait en poudre, 1 spatule, 150 mL de glycérine", "1 laser sur son support, 1 feutre effaçable"],
+        faire: ["Préparer les deux mélanges : A, de l'eau avec un peu de lait en poudre, dans le grand cristallisoir (le manteau) ; B, de la glycérine, dans le bécher (le noyau). Placer le bécher au centre du grand cristallisoir.", "Placer le laser contre la paroi du grand cristallisoir et le faire pivoter dans différentes directions.", "Repérer au feutre, sur le bord du cristallisoir, les zones où la lumière arrive. Schématiser le trajet du faisceau."],
+        note: "Le faisceau du laser joue le rôle des ondes P, et le bord du cristallisoir celui de la surface de la Terre. La glycérine ralentit la lumière (≈ 204 000 km/s) par rapport à l'eau (≈ 225 000 km/s), comme le noyau ralentit les ondes P. Ne jamais diriger le laser vers les yeux."}
+      ]
+     },
+     resume: "Avec Tectoglob3D et le séisme Pérou – Équateur (2019), on a délimité par des cercles de distance les stations qui ont enregistré les ondes S et les ondes P, puis observé leurs trajets sur une coupe du globe. Le modèle PREM et un modèle analogique (laser, eau, glycérine) ont permis d'expliquer cette répartition.",
+     retenir: [
+      "À partir de l'épicentre du séisme Pérou – Équateur (2019), des cercles de distance délimitent les stations qui ont enregistré les ondes S et les ondes P. Au-delà d'une certaine distance, certaines stations ne reçoivent plus ces ondes.",
+      "Le modèle PREM et le modèle analogique (laser, eau, glycérine) montrent que les ondes sont déviées à une limite profonde, ce qui explique cette répartition."
+     ],
+     etapes: [
+      ["Résultats avec Tectoglob3D", "Les stations situées entre environ 108° et 142° de l'épicentre ne reçoivent pas d'onde P directe : les ondes P qui atteignent la limite située vers 2 900 km sont déviées et réapparaissent au-delà de 142° (entre environ 12 000 et 15 500 km). Les ondes S directes ne sont reçues par aucune station au-delà d'environ 108° (environ 12 000 km) : elles ne traversent pas cette limite."],
+      ["Ce que montre le modèle PREM", "À 2 891 km, la vitesse des ondes change brusquement. Les ondes S ne traversant pas les liquides, la partie supérieure du noyau est liquide. Vers 5 150 km, les ondes S réapparaissent : c'est la limite proposée par Inge Lehmann. La limite vers 2 900 km est la discontinuité de Gutenberg.", {
+        entetes: ["Limite", "Profondeur", "Ondes P", "Ondes S"],
+        lignes: [
+         ["Gutenberg", "2 891 km", "de 13,7 à 8,1 km/s", "de 7,3 km/s à 0"],
+         ["Lehmann", "≈ 5 150 km", "accélèrent", "réapparaissent"]
+        ]
+      }],
+      ["Le montage", "Grand cristallisoir avec le mélange A : le manteau ; bécher central avec le mélange B : le noyau ; laser : le foyer et les ondes P ; bord du cristallisoir : la surface et les stations. Ce choix suit le modèle PREM : les ondes P sont plus lentes dans le noyau que dans le bas du manteau, comme la lumière dans la glycérine par rapport à l'eau."],
+      ["Observations", "Les faisceaux qui ne touchent pas le bécher arrivent en ligne droite sur le bord. Ceux qui le traversent sont réfractés et se resserrent : une partie du bord, de chaque côté, n'est jamais éclairée."],
+      ["Limites du modèle", "Par exemple : le modèle est en deux dimensions ; il n'y a pas d'ondes S ; la vitesse est constante dans chaque mélange, alors qu'elle augmente avec la profondeur dans le manteau (les trajets réels sont courbes) ; les proportions du bécher (le rayon du noyau vaut environ 0,55 fois le rayon terrestre) ; la paroi du bécher."],
+      ["Conclusion", "La zone d'ombre des ondes P s'explique par leur réfraction à la limite entre le manteau et le noyau, vers 2 900 km, où leur vitesse diminue brusquement : elles n'atteignent pas les stations situées entre 108° et 142°. Les ondes S, elles, ne traversent pas le noyau : sa partie externe est liquide."]
+     ]
     }
    ],
 
@@ -2307,14 +2388,14 @@ var NIVEAUX = [
      {titre: "Du séisme aux ondes sismiques", blocs: [
       {prob: "On cherche à expliquer l'origine d'un séisme et à caractériser la propagation des ondes sismiques dans les roches."},
       {act: 0},
-      "Les roches du sous-sol sont soumises à des contraintes. Elles se déforment lentement en accumulant de l'énergie, jusqu'à ce que leur résistance soit dépassée : elles se rompent alors brutalement le long d'une [[faille]]. C'est un **[[séisme]]**.",
-      "La rupture débute en profondeur, au [[foyer]]. L'énergie libérée se propage dans toutes les directions sous forme d'**[[ondes sismiques|onde sismique]]**. Les sismomètres des stations enregistrent l'arrivée de ces ondes sur des [[sismogrammes|sismogramme]].",
+      "Les roches du sous-sol sont soumises à des contraintes. Elles se déforment lentement en accumulant de l'énergie, jusqu'à ce que leur résistance soit dépassée : elles se rompent alors brutalement le long d'une faille. C'est un **[[séisme]]**.",
+      "La rupture débute en profondeur, au foyer. L'énergie libérée se propage dans toutes les directions sous forme d'**ondes sismiques**. Les sismomètres des stations enregistrent l'arrivée de ces ondes sur des sismogrammes.",
       "On distingue les **[[ondes P|onde P]]**, les plus rapides, qui arrivent en premier, et les **[[ondes S|onde S]]**, plus lentes : environ 6 km/s et 3,5 km/s dans les roches de la croûte continentale. Plus une station est éloignée, plus l'écart entre l'arrivée des ondes P et celle des ondes S est grand."
      ]},
      {titre: "La vitesse des ondes sismiques", blocs: [
       {prob: "On cherche à savoir de quoi dépend la vitesse des ondes sismiques."},
       {act: 1},
-      "La vitesse des ondes sismiques dépend des propriétés des matériaux traversés : leur nature, c'est-à-dire leur composition, et leur état physique. Elle augmente avec la [[rigidité]] de la roche : les ondes vont par exemple plus vite dans la péridotite du manteau que dans le granite de la croûte continentale.",
+      "La vitesse des ondes sismiques dépend des propriétés des matériaux traversés : leur nature, c'est-à-dire leur composition, et leur état physique. Elle augmente avec la rigidité de la roche : les ondes vont par exemple plus vite dans la péridotite du manteau que dans le granite de la croûte continentale.",
       "La température joue surtout près de la fusion : une roche proche de sa température de fusion devient moins rigide, et les ondes y ralentissent. Un liquide n'a aucune rigidité : **les ondes S ne se propagent pas dans les liquides**.",
       "Toute variation de la vitesse des ondes en profondeur signale donc un changement de nature ou d'état des roches : c'est ce qui permet d'explorer la structure interne du globe."
      ]},
@@ -2332,47 +2413,85 @@ var NIVEAUX = [
          ["Zone de moindre vitesse", "la rigidité de la péridotite : les ondes ralentissent", "la lithosphère et l'asthénosphère"]
         ]
       }}
+     ]},
+     {titre: "La température en profondeur", blocs: [
+      {prob: "On cherche à décrire comment la température évolue en profondeur et à relier cette évolution aux propriétés des roches."},
+      {act: 3},
+      "La température augmente avec la profondeur : c'est le **[[gradient géothermique]]**, d'environ 30 °C/km près de la surface. La courbe qui donne la température en fonction de la profondeur est le [[géotherme]].",
+      "Ce gradient n'est pas constant jusqu'au centre de la Terre : la température augmente très vite dans la lithosphère (de 15 °C à environ 1 300 °C sur 100 km), puis très lentement dans le manteau (environ 2 400 °C à 2 900 km de profondeur).",
+      "Sous la lithosphère, entre 100 et 200 km environ, la température de la péridotite approche de sa température de début de fusion : les grains d'olivine glissent les uns contre les autres et un peu de liquide peut apparaître. La péridotite devient moins rigide : les ondes sismiques ralentissent, c'est la zone de moindre vitesse. Sa limite supérieure correspond à peu près à l'isotherme 1 300 °C, base de la lithosphère.",
+      "La chaleur interne est transférée de deux façons. Dans la lithosphère, elle se propage par **[[conduction]]**, sans déplacement de matière : ce transfert est lent, et le gradient géothermique est fort. Dans le manteau, solide mais déformable très lentement, elle est transférée par **[[convection]]** : la matière chaude monte et la matière froide descend. Ce transfert est plus efficace, et le gradient géothermique y est faible."
+     ]},
+     {titre: "Des hétérogénéités thermiques dans le manteau", blocs: [
+      {prob: "On cherche à savoir si, à une profondeur donnée, la température du manteau est la même partout."},
+      {act: 4},
+      "La [[tomographie sismique]] compare la vitesse réelle des ondes à la vitesse moyenne attendue à chaque profondeur. L'écart, en pourcentage, est l'anomalie de vitesse.",
+      "Les ondes sont ralenties dans les zones plus chaudes, moins rigides (anomalie négative, en rouge), et accélérées dans les zones plus froides (anomalie positive, en bleu). Sous le Japon, une bande froide plonge dans le manteau jusqu'à environ 600 km ; sous Tahiti, une zone chaude s'étend de la surface jusqu'à la base du manteau.",
+      "À une même profondeur, la température du manteau varie donc d'un endroit à l'autre : le manteau présente des **hétérogénéités thermiques**, et le géotherme ne donne qu'une température moyenne. Ces écarts de vitesse restent faibles, de quelques pour cent."
+     ]},
+     {titre: "La structure profonde de la Terre", blocs: [
+      {prob: "On cherche à savoir si toutes les stations reçoivent les ondes sismiques et ce que cela révèle de l'intérieur de la Terre."},
+      {act: 5},
+      "Lors d'un séisme, les stations situées entre environ 108° et 142° de l'épicentre n'enregistrent pas d'ondes P directes : c'est la **[[zone d'ombre sismique]]**.",
+      "Elle s'explique par une limite profonde, la **[[discontinuité de Gutenberg]]**, vers 2 900 km de profondeur, entre le manteau et le [[noyau]]. À cette limite, la vitesse des ondes P diminue brusquement : elles sont réfractées, c'est-à-dire déviées, et n'atteignent pas ces stations. Les ondes S ne se propagent pas au-delà : le **noyau externe** est liquide.",
+      "Plus profondément, vers 5 150 km, la **[[discontinuité de Lehmann]]** sépare le noyau externe, liquide, de la graine, ou noyau interne, solide.",
+      "Avec le Moho, ces discontinuités délimitent la croûte, le manteau et le noyau. Le **[[modèle PREM]]**, modèle de référence de la structure interne de la Terre, résume ces données : il indique, pour chaque profondeur, la vitesse des ondes P et S et la masse volumique des matériaux.",
+      {table: {
+        legende: "Les enveloppes du globe et leurs limites",
+        entetes: ["Enveloppe", "Profondeur", "État", "Limite inférieure"],
+        lignes: [
+         ["Croûte", "de 0 à 7 km (océans) ou 30 km (continents)", "solide", "Moho"],
+         ["Manteau", "jusqu'à 2 900 km environ", "solide", "discontinuité de Gutenberg"],
+         ["Noyau externe", "de 2 900 à 5 150 km environ", "liquide", "discontinuité de Lehmann"],
+         ["Graine (noyau interne)", "de 5 150 à 6 371 km", "solide", "centre de la Terre"]
+        ]
+      }}
      ]}
     ]
    },
 
    flashcards: [
-    ["Séisme", "Rupture brutale de roches le long d'une faille, qui libère de l'énergie sous forme d'ondes."],
-    ["Faille", "Cassure dans les roches, le long de laquelle les deux blocs se déplacent."],
-    ["Foyer", "Endroit en profondeur où la rupture des roches commence."],
-    ["Onde sismique", "Vibration qui transporte l'énergie libérée par un séisme à travers les roches."],
+    ["Séisme", "Rupture brutale de roches le long d'une faille, qui libère de l'énergie sous forme d'ondes sismiques."],
     ["Onde P", "Onde sismique la plus rapide : elle arrive en premier et traverse solides et liquides."],
     ["Onde S", "Onde sismique plus lente : elle ne traverse pas les liquides."],
-    ["Sismogramme", "Enregistrement du mouvement du sol par un sismomètre."],
-    ["Rigidité", "Capacité d'un matériau à résister à la déformation. Plus une roche est rigide, plus les ondes y sont rapides."],
     ["Moho", "Limite entre la croûte et le manteau : la roche change et les ondes accélèrent."],
-    ["Zone de moindre vitesse", "Zone du manteau où les ondes ralentissent : la péridotite y est moins rigide."],
     ["Lithosphère", "Enveloppe rigide formée de la croûte et de la partie supérieure du manteau."],
-    ["Asthénosphère", "Partie du manteau, moins rigide, située sous la lithosphère."]
+    ["Asthénosphère", "Partie du manteau, moins rigide, située sous la lithosphère."],
+    ["Zone de moindre vitesse", "Zone du manteau, vers 100 à 200 km, où les ondes ralentissent : la péridotite y est moins rigide."],
+    ["Géotherme", "Courbe qui donne la température en fonction de la profondeur."],
+    ["Gradient géothermique", "Augmentation de la température avec la profondeur : environ 30 °C/km près de la surface."],
+    ["Conduction", "Transfert de chaleur sans déplacement de matière, lent : c'est le cas dans la lithosphère."],
+    ["Convection", "Transfert de chaleur avec déplacement de matière, plus efficace : c'est le cas dans le manteau."],
+    ["Tomographie sismique", "Méthode qui compare la vitesse des ondes à une vitesse moyenne pour repérer des zones plus chaudes ou plus froides."],
+    ["Zone d'ombre sismique", "Zone, entre environ 108° et 142° de l'épicentre, où les stations n'enregistrent pas d'ondes P directes."],
+    ["Discontinuité de Gutenberg", "Limite entre le manteau et le noyau, vers 2 900 km de profondeur."],
+    ["Discontinuité de Lehmann", "Limite, vers 5 150 km, entre le noyau externe liquide et la graine solide."],
+    ["Noyau", "Enveloppe centrale de la Terre : un noyau externe liquide et une graine solide."],
+    ["Modèle PREM", "Modèle de référence de la structure interne de la Terre : vitesse des ondes et masse volumique à chaque profondeur."]
    ],
 
    qcm: [
-    {n: 1, q: "Un séisme correspond à :", o: ["la rupture brutale de roches le long d'une faille", "la remontée de magma vers la surface du sol", "l'effondrement d'une cavité dans le sous-sol", "le déplacement lent et continu d'une plaque"], r: 0, e: "Les roches, soumises à des contraintes, se déforment puis se rompent brutalement : l'énergie libérée se propage sous forme d'ondes sismiques."},
-    {n: 1, q: "Le foyer d'un séisme est :", o: ["l'endroit en profondeur où la rupture commence", "le point de la surface situé à la verticale de la rupture", "la station qui enregistre les ondes sismiques", "la zone où les dégâts sont les plus importants"], r: 0, e: "Le point de la surface à la verticale du foyer est l'épicentre."},
-    {n: 1, q: "Les ondes P :", o: ["arrivent les premières, car ce sont les plus rapides", "arrivent les dernières, car ce sont les plus lentes", "ne se propagent que dans les liquides", "ne sont enregistrées qu'au foyer du séisme"], r: 0, e: "Les ondes P vont environ 1,7 fois plus vite que les ondes S dans la croûte."},
-    {n: 1, q: "Dans les roches de la croûte continentale, les ondes P se propagent à environ :", o: ["6 km/s", "3,5 km/s", "60 km/s", "0,6 km/s"], r: 0, e: "Les ondes S, plus lentes, se propagent à environ 3,5 km/s."},
-    {n: 1, q: "Un sismogramme est :", o: ["l'enregistrement du mouvement du sol par un sismomètre", "la carte des failles d'une région", "la mesure de l'énergie totale libérée par un séisme", "un modèle de la structure interne du globe"], r: 0, e: "On y lit l'heure d'arrivée des ondes P, puis des ondes S."},
-    {n: 1, q: "Le Moho est la limite entre :", o: ["la croûte et le manteau", "la lithosphère et l'asthénosphère", "le manteau et le noyau", "la croûte continentale et la croûte océanique"], r: 0, e: "Au Moho, la roche change : on passe à la péridotite du manteau, et les ondes accélèrent."},
-    {n: 1, q: "La lithosphère comprend :", o: ["la croûte et la partie supérieure du manteau", "uniquement la croûte continentale", "la croûte et la totalité du manteau", "l'asthénosphère et le noyau"], r: 0, e: "C'est une enveloppe rigide, limitée en profondeur par la zone de moindre vitesse."},
-    {n: 2, q: "Des ondes P parcourent 45 km en 7,8 s. Leur vitesse est d'environ :", o: ["5,8 km/s", "0,17 km/s", "351 km/s", "37 km/s"], r: 0, e: "Vitesse = distance ÷ durée = 45 ÷ 7,8 ≈ 5,8 km/s."},
-    {n: 2, q: "Un séisme se produit à 21 h 26 min 59,6 s. Les ondes S arrivent à une station à 21 h 27 min 12,8 s. La durée de leur trajet est de :", o: ["13,2 s", "12,8 s", "27 s", "59,6 s"], r: 0, e: "Durée = heure d'arrivée − heure du séisme = 12,8 s + 0,4 s = 13,2 s."},
-    {n: 2, q: "À une station lointaine, l'écart entre l'arrivée des ondes P et des ondes S est plus grand qu'à une station proche, car :", o: ["l'avance des ondes P s'accumule avec la distance", "les ondes S accélèrent à mesure qu'elles s'éloignent", "les ondes P ralentissent à l'approche de la station", "les deux ondes partent du foyer à des moments différents"], r: 0, e: "Les deux ondes partent ensemble, mais les ondes P vont plus vite : plus le trajet est long, plus leur avance grandit."},
-    {n: 2, q: "Avant de se rompre, des roches soumises à des contraintes :", o: ["se déforment en accumulant de l'énergie", "fondent progressivement en magma", "perdent peu à peu toute leur énergie", "se transforment en roches sédimentaires"], r: 0, e: "Quand leur résistance est dépassée, elles se rompent brutalement le long d'une faille."},
-    {n: 2, q: "Les ondes S ne traversent pas l'eau liquide, parce que :", o: ["un liquide n'a aucune rigidité", "l'eau est plus dense que la glace", "les ondes S sont trop rapides pour l'eau", "un liquide arrête aussi les ondes P"], r: 0, e: "Les ondes P traversent l'eau, plus lentement ; les ondes S ne se propagent pas dans les liquides."},
-    {n: 2, q: "Une péridotite chauffée de 20 à 700 °C, sans fondre, voit la vitesse des ondes P :", o: ["presque pas changer", "doubler", "s'annuler", "diminuer de moitié"], r: 0, e: "La température agit surtout près de la fusion : la roche devient alors moins rigide et les ondes ralentissent."},
-    {n: 2, q: "Les ondes P vont plus vite dans la péridotite (8,1 km/s) que dans le granite (5,6 km/s). On en déduit que leur vitesse dépend :", o: ["de la nature de la roche traversée", "de l'heure à laquelle se produit le séisme", "de la magnitude du séisme", "de la distance entre le foyer et la station"], r: 0, e: "La vitesse des ondes dépend de la nature et de l'état physique des matériaux traversés."},
-    {n: 2, q: "Au Moho, la vitesse des ondes augmente brusquement, car :", o: ["la roche change : on passe à la péridotite du manteau", "la roche fond et devient liquide", "la température chute brusquement", "les ondes S se transforment en ondes P"], r: 0, e: "Granite ou basalte au-dessus, péridotite en dessous : c'est un changement de roche."},
-    {n: 2, q: "L'épaisseur de la lithosphère est d'environ :", o: ["100 km sous les océans et 120 km sous les continents", "10 km sous les océans et 30 km sous les continents", "120 km sous les océans et 100 km sous les continents", "30 km sous les océans et 10 km sous les continents"], r: 0, e: "10 et 30 km sont les épaisseurs de la croûte, pas de la lithosphère."},
-    {n: 3, q: "Dans la zone de moindre vitesse, les ondes S ralentissent alors que la roche reste de la péridotite. On en déduit que :", o: ["la péridotite y est moins rigide", "la roche y devient du granite", "les ondes y traversent un océan de magma", "la croûte s'y termine"], r: 0, e: "Sans changement de roche, un ralentissement signale une roche moins rigide : c'est la limite entre lithosphère et asthénosphère."},
-    {n: 3, q: "La croûte et la lithosphère sont deux enveloppes différentes, car :", o: ["leurs limites ne correspondent pas au même changement : la roche pour l'une, la rigidité pour l'autre", "la croûte est plus épaisse que la lithosphère", "la lithosphère est formée uniquement de granite", "la croûte est liquide et la lithosphère solide"], r: 0, e: "Le Moho marque un changement de roche ; la base de la lithosphère, un changement de rigidité dans la péridotite."},
-    {n: 3, q: "Sous les Alpes, le Moho est à 40 à 55 km de profondeur, contre environ 30 km sous un continent ordinaire. Cela montre que :", o: ["la croûte continentale est plus épaisse sous les chaînes de montagnes", "la lithosphère est plus mince sous les montagnes", "le manteau affleure en surface sous les Alpes", "la croûte océanique est plus épaisse que la croûte continentale"], r: 0, e: "La croûte continentale est plus épaisse sous les chaînes de montagnes."},
-    {n: 3, q: "Une baisse de la vitesse des ondes en profondeur peut signifier :", o: ["un changement de roche, ou une roche moins rigide proche de sa fusion", "que le séisme a perdu toute son énergie", "que la station est trop éloignée de l'épicentre", "que les ondes P se sont transformées en ondes S"], r: 0, e: "Toute variation de vitesse signale un changement de nature ou d'état des roches."},
-    {n: 3, q: "Pour mesurer la profondeur du Moho, on utilise :", o: ["le retard de l'onde réfléchie sur le Moho par rapport à l'onde directe", "la couleur des roches remontées par les volcans", "la magnitude du séisme étudié", "la durée de la rupture de la faille"], r: 0, e: "Plus le Moho est profond, plus l'onde réfléchie PmP arrive en retard sur l'onde P directe."}
+    {n: 1, q: "Les ondes P :", o: ["sont les plus rapides et traversent solides et liquides", "sont les plus lentes et ne traversent pas les liquides", "ne se propagent que dans la croûte", "n'existent qu'au foyer du séisme"], r: 0, e: "Elles arrivent les premières aux stations ; les ondes S, plus lentes, ne traversent pas les liquides."},
+    {n: 1, q: "Les ondes S ne se propagent pas :", o: ["dans les liquides", "dans les roches du manteau", "dans la croûte continentale, trop hétérogène", "au-delà de 100 km de la surface"], r: 0, e: "Un liquide n'a aucune rigidité : les ondes S ne s'y propagent pas."},
+    {n: 1, q: "Le Moho est la limite entre :", o: ["la croûte et le manteau", "la lithosphère et l'asthénosphère", "le manteau et le noyau", "le noyau externe et la graine"], r: 0, e: "Au Moho, la roche change : on passe à la péridotite du manteau."},
+    {n: 1, q: "La lithosphère comprend :", o: ["la croûte et la partie supérieure du manteau", "la croûte continentale seulement, sans le manteau", "tout le manteau", "le manteau et le noyau"], r: 0, e: "C'est une enveloppe rigide, au-dessus de l'asthénosphère."},
+    {n: 1, q: "Près de la surface, le gradient géothermique est d'environ :", o: ["30 °C/km", "3 °C/km", "300 °C/km", "0,3 °C/km"], r: 0, e: "La température augmente d'environ 30 °C par kilomètre près de la surface."},
+    {n: 1, q: "La convection est un transfert de chaleur :", o: ["avec déplacement de matière", "sans aucun déplacement de matière, très lent", "qui n'a lieu que dans la croûte", "qui ne concerne que l'atmosphère"], r: 0, e: "La matière chaude monte et la matière froide descend : c'est le cas dans le manteau."},
+    {n: 1, q: "La discontinuité de Gutenberg, vers 2 900 km, sépare :", o: ["le manteau et le noyau", "la croûte et le manteau", "la lithosphère et l'asthénosphère", "le noyau externe et la graine"], r: 0, e: "La discontinuité de Lehmann, plus profonde, sépare le noyau externe de la graine."},
+    {n: 1, q: "La graine est :", o: ["la partie centrale et solide du noyau", "la partie liquide du noyau", "la base de la lithosphère", "la partie supérieure du manteau, juste sous le Moho"], r: 0, e: "Elle est entourée par le noyau externe, liquide."},
+    {n: 2, q: "Dans une roche, les ondes sismiques vont plus vite quand elle est :", o: ["plus rigide", "plus chaude, proche de sa fusion", "partiellement liquide", "plus proche de la surface, quelle que soit la roche"], r: 0, e: "La vitesse des ondes augmente avec la rigidité de la roche."},
+    {n: 2, q: "Au Moho, la vitesse des ondes augmente brusquement, car :", o: ["la roche change : on passe à la péridotite du manteau", "la roche fond et devient liquide sous l'effet de la pression", "la température chute brusquement", "les ondes S se transforment en ondes P"], r: 0, e: "Granite ou basalte au-dessus, péridotite en dessous : c'est un changement de roche."},
+    {n: 2, q: "Dans la zone de moindre vitesse, les ondes ralentissent, car :", o: ["la péridotite, proche de sa température de début de fusion, est moins rigide", "la péridotite est remplacée par du granite", "le manteau y devient entièrement liquide sur toute son épaisseur", "la pression diminue"], r: 0, e: "Il n'y a pas de changement de roche : c'est la rigidité de la péridotite qui diminue."},
+    {n: 2, q: "Par rapport à la lithosphère continentale, la lithosphère océanique est :", o: ["plus mince", "plus épaisse", "de même épaisseur", "absente"], r: 0, e: "Environ 100 km sous les océans, contre environ 120 km sous les continents."},
+    {n: 2, q: "Le gradient géothermique est fort dans la lithosphère, car la chaleur y est transférée :", o: ["par conduction, un transfert lent", "par convection, un transfert efficace", "par les ondes sismiques", "directement depuis le noyau, sans traverser le manteau"], r: 0, e: "Dans le manteau, la convection, plus efficace, rend le gradient faible."},
+    {n: 2, q: "En tomographie sismique, une zone où les ondes sont ralenties par rapport à la moyenne est une zone :", o: ["plus chaude que la moyenne", "plus froide que la moyenne", "sans roche", "plus proche de la surface"], r: 0, e: "Une roche plus chaude est moins rigide : les ondes y vont moins vite."},
+    {n: 2, q: "La zone d'ombre sismique est une zone où :", o: ["les stations n'enregistrent pas d'ondes P directes", "aucun séisme ne se produit jamais", "les ondes S arrivent toujours avant les ondes P", "la croûte est absente"], r: 0, e: "Elle se situe entre environ 108° et 142° de l'épicentre."},
+    {n: 3, q: "Les ondes S ne traversent pas le noyau externe. On en déduit que :", o: ["le noyau externe est liquide", "le noyau externe est plus rigide que le manteau", "le noyau externe est formé de péridotite", "les ondes S sont trop lentes pour l'atteindre"], r: 0, e: "Les ondes S ne se propagent pas dans les liquides."},
+    {n: 3, q: "La croûte et la lithosphère sont deux enveloppes différentes, car :", o: ["leurs limites ne marquent pas le même changement : la roche pour l'une, la rigidité pour l'autre", "la croûte est plus épaisse que la lithosphère, qui ne comprend que le manteau supérieur", "la lithosphère est liquide", "la croûte n'existe que sous les continents"], r: 0, e: "Le Moho marque un changement de roche ; la base de la lithosphère, un changement de rigidité dans la péridotite."},
+    {n: 3, q: "La tomographie montre qu'à une même profondeur, la vitesse des ondes varie d'un endroit à l'autre. Cela signifie que :", o: ["la température du manteau n'est pas la même partout", "le géotherme est faux", "le manteau est liquide par endroits", "la croûte a partout la même épaisseur"], r: 0, e: "Le manteau présente des hétérogénéités thermiques : le géotherme ne donne qu'une température moyenne."},
+    {n: 3, q: "La zone d'ombre des ondes P s'explique par :", o: ["leur réfraction à la limite manteau-noyau, où leur vitesse diminue", "leur arrêt complet par la croûte océanique, trop dense pour elles", "leur absorption par la graine", "leur transformation en ondes S"], r: 0, e: "Déviées à la discontinuité de Gutenberg, elles n'atteignent pas les stations situées entre 108° et 142°."},
+    {n: 3, q: "La température augmente lentement dans le manteau, car :", o: ["la convection y répartit la chaleur efficacement", "le manteau ne reçoit pas de chaleur du noyau", "le manteau est un liquide froid", "la conduction y est très rapide et uniforme"], r: 0, e: "La convection, avec déplacement de matière, transfère la chaleur plus efficacement que la conduction."},
+    {n: 3, q: "Le modèle PREM indique, pour chaque profondeur :", o: ["la vitesse des ondes P et S et la masse volumique des matériaux", "la température exacte et la composition chimique de chaque point du globe", "la position des séismes à venir", "l'épaisseur de la croûte sous chaque pays"], r: 0, e: "C'est un modèle moyen, construit à partir de milliers d'enregistrements de séismes."}
    ]
   }
   ]
