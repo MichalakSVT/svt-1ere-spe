@@ -178,7 +178,10 @@ html.th-sombre .steps li::before{color:#10151a}
   .tbl tr{background:var(--surface);border:2px solid var(--c);border-radius:12px;margin-bottom:10px;overflow:hidden}
   .tbl tbody th{background:var(--c-soft);color:var(--c-ink);border:none;border-bottom:2px solid var(--c);padding:9px 14px}
   .tbl td,.tbl tbody tr:nth-child(even) td{display:block;text-align:left;background:none;border:none;border-bottom:1px solid color-mix(in srgb,var(--c) 30%,var(--line));padding:8px 14px}
-  .tbl td:last-child{border-bottom:none}
+  .tbl tbody tr:last-child > th{border-bottom:2px solid var(--c)}
+  .tbl tbody tr:last-child > td:not(:last-child){border-bottom:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+  .tbl td:last-child,.tbl tbody tr:nth-child(even) td:last-child{border-bottom:none}
+  .tbl td:empty{display:none}
   .tbl td::before{content:attr(data-label);display:block;color:var(--c-ink);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;opacity:.85}
 }
 
@@ -916,7 +919,6 @@ html.th-sombre .act2,html.th-sombre .vw-in{--frs:color-mix(in srgb,var(--fr) 12%
 .ct-pk svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(40,20,90,.3))}
 .ct-bt h2{margin:0 0 4px;font-size:1.2rem}
 .ct-bt p{margin:0 0 10px;color:var(--ink-2)}
-.ct-bt .ct-astuce{margin:10px 0 0;font-size:.84rem;color:var(--muted)}
 .ct-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .ct-chip{padding:6px 14px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer}
 .ct-chip.on{background:#6a4bb0;border-color:#6a4bb0;color:#fff}
@@ -941,7 +943,9 @@ html.th-sombre .act2,html.th-sombre .vw-in{--frs:color-mix(in srgb,var(--fr) 12%
 .cc.ra-L{--r1:#fff0a8;--r2:#c98b14;box-shadow:0 0 0 1px rgba(255,230,140,.6),0 0 14px rgba(240,180,40,.45)}
 .cc-in{position:relative;height:100%;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#fffdf6}
 .cc-top{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5% 6% 3%;font-weight:800;font-size:clamp(.62rem,8.5cqi,1.05rem);line-height:1.15}
-.cc-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-nom{overflow:hidden;min-width:0;hyphens:auto}
+.ct-entry .mf-entry-go,.ct-entry .badge-new{white-space:nowrap}
+.cc-top.long{font-size:clamp(.5rem,6.6cqi,.86rem);line-height:1.1}
 .cc-gem{flex:none;font-size:.7em;letter-spacing:-.05em;color:var(--r2)}
 .cc.ra-C .cc-gem{color:#7a828b}
 .cc-art{margin:0 5%;border-radius:6px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--r2) 60%,#fff);background:linear-gradient(170deg,#f6f2e9,#e3dccb)}
@@ -993,14 +997,23 @@ html.th-sombre .act2,html.th-sombre .vw-in{--frs:color-mix(in srgb,var(--fr) 12%
 .fc.up.ra-L .fc-front{filter:drop-shadow(0 0 16px rgba(255,200,60,1))}
 .fc.up.sh .fc-front{filter:drop-shadow(0 0 14px rgba(255,120,220,1))}
 .fc-new{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:999px;background:#25a89a;color:#fff;font:700 .7rem Arial,Helvetica,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.ct-gain{margin:16px auto 0;max-width:460px;padding:12px 16px;border:2px solid #6a4bb0;border-radius:12px;background:color-mix(in srgb,#7b4fd6 10%,var(--surface))}
-.ct-gain p{margin:0 0 10px}
 .ct-save{padding:16px 20px;border:2px dashed var(--line-2);border-radius:14px;margin-bottom:10px}
 .ct-save h2{margin:0 0 6px;font-size:1.1rem}
 .ct-save p{margin:0 0 10px;color:var(--ink-2);font-size:.92rem;text-align:justify}
+.ct-save.al{border:2px solid #b7791f;background:color-mix(in srgb,#f2b83b 16%,var(--surface))}
+.ct-save .ct-etat{font-weight:700;color:var(--ink);text-align:left}
+.ct-save .ct-etat:empty{display:none}
+.ct-save .ct-aide{font-size:.86rem}
+.ct-plus summary{cursor:pointer;font-weight:700;color:var(--ink);padding:4px 0}
+.ct-plus[open] summary{margin-bottom:8px}
+.ct-lien{max-width:420px;padding:22px 24px;border-radius:16px;background:var(--surface);color:var(--ink)}
+.ct-lien h2{margin:0 0 8px;font-size:1.25rem}
+.ct-lien p{margin:0 0 14px}
+.ct-mon .ct-code,#ctMonCode{font-size:clamp(1.05rem,5.4vw,1.5rem);text-align:center;letter-spacing:.06em;word-break:normal;white-space:nowrap}
+.ct-rap{max-width:440px;margin:14px auto 0;text-align:center}
 .ct-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.ct-row input{flex:1;min-width:200px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 .95rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
-.ct-code{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1.5px solid #6a4bb0;font:700 1rem ui-monospace,Consolas,monospace;letter-spacing:.08em;word-break:break-all;user-select:all}
+.ct-row input{flex:1;min-width:200px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 .95rem ui-monospace,Consolas,monospace}
+.ct-code{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1.5px solid #6a4bb0;color:var(--ink);font:700 1rem ui-monospace,Consolas,monospace;letter-spacing:.08em;word-break:break-all;user-select:all}
 @media (max-width:560px){.ct-boost{gap:14px;padding:14px}.ct-pk{width:64px}.ct-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.ct-mine{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.bp .bp-shine{animation:none}}
 /* Liste des fiches méthode, organisée selon le compte rendu de TP */
@@ -2493,6 +2506,200 @@ var NIVEAUX = [
     {n: 3, q: "La température augmente lentement dans le manteau, car :", o: ["la convection y répartit la chaleur efficacement", "le manteau ne reçoit pas de chaleur du noyau", "le manteau est un liquide froid", "la conduction y est très rapide et uniforme"], r: 0, e: "La convection, avec déplacement de matière, transfère la chaleur plus efficacement que la conduction."},
     {n: 3, q: "Le modèle PREM indique, pour chaque profondeur :", o: ["la vitesse des ondes P et S et la masse volumique des matériaux", "la température exacte et la composition chimique de chaque point du globe", "la position des séismes à venir", "l'épaisseur de la croûte sous chaque pays"], r: 0, e: "C'est un modèle moyen, construit à partir de milliers d'enregistrements de séismes."}
    ]
+  },
+  /* ================================================================ 2c */
+  {
+   id: "2c",
+   titre: "La mobilité horizontale de la lithosphère",
+   problematique: "Comment montrer que la lithosphère est découpée en plaques mobiles, et comment mesurer leurs déplacements ?",
+
+   activites: [
+    {
+     type: "Activité", tag: "Activité 1", titre: "Une lithosphère découpée en plaques mobiles",
+     doc: {
+      intro: "La lithosphère, rigide, repose sur l'asthénosphère, plus ductile. Mais forme-t-elle une seule enveloppe d'un seul tenant, immobile, ou est-elle découpée en morceaux capables de se déplacer ?",
+      cherche: "On cherche à montrer que la lithosphère est découpée en plaques mobiles et à caractériser leurs mouvements.",
+      consigne: "Montrer que la lithosphère est découpée en plaques qui se déplacent les unes par rapport aux autres, et caractériser ces mouvements.",
+      csTitre: "Questions",
+      cs: [
+       ["C1", "Décrire la répartition des séismes (document 1), puis la comparer aux limites de plaques représentées sur le document 3. Que peut-on en déduire sur la lithosphère ?"],
+       ["C2", "Expliquer comment on mesure le déplacement d'une plaque (document 2). Que représente chaque flèche du document 3 ?"],
+       ["C3", "Document 3 : comparer le sens des flèches des stations situées de part et d'autre de l'Atlantique Nord (Groenland et Scandinavie), puis celui des stations de l'Australie et de l'Asie du Sud-Est. Que peut-on en déduire sur le mouvement de ces plaques les unes par rapport aux autres ?"],
+       ["C4", "Document 4 : relever la vitesse de déplacement de Reykjavik vers l'ouest, puis déterminer celle de Höfn vers l'est. Comparer le sens de déplacement des deux stations et calculer la vitesse à laquelle elles s'écartent l'une de l'autre, en cm par an. Aide : une pente se calcule avec (variation du déplacement) ÷ (durée) ; 1 cm = 10 mm."]
+      ]
+     },
+     resume: "À partir de la carte mondiale des séismes, du principe du GPS et des vecteurs vitesse de stations réparties sur les plaques, on a montré que la lithosphère est découpée en plaques mobiles. On a ensuite calculé la vitesse à laquelle deux stations d'Islande, Reykjavik et Höfn, s'écartent l'une de l'autre.",
+     retenir: [
+      "La lithosphère terrestre est découpée en plaques dont les limites sont soulignées par les séismes.",
+      "Les mesures géodésiques (GPS) montrent que ces plaques se déplacent de quelques cm par an : à leurs frontières, elles s'écartent (divergence) ou se rapprochent (convergence)."
+     ],
+     etapes: [
+      ["La répartition des séismes", "Les séismes ne sont pas répartis au hasard : ils forment des bandes étroites qui entourent de grandes zones presque sans séismes. Ces bandes correspondent aux limites des plaques du document 3. On en déduit que la lithosphère n'est pas d'un seul tenant : elle est découpée en plaques."],
+      ["Mesurer le déplacement d'une plaque", "Des stations GPS fixes captent les signaux de satellites et calculent leurs coordonnées. En suivant la position d'une station au cours du temps, on obtient la direction, le sens et la vitesse de son déplacement, donc ceux de la plaque qui la porte. Chaque flèche est le vecteur vitesse d'une station : sa longueur indique la vitesse."],
+      ["Des plaques qui s'écartent ou se rapprochent", "Le Groenland (plaque nord-américaine) va vers l'ouest et la Scandinavie (plaque eurasiatique) vers l'est : ces plaques divergent. L'Australie va vers le nord-nord-est et l'Asie du Sud-Est vers le sud : ces plaques convergent."],
+      ["La vitesse d'écartement en Islande", "Les deux stations se déplacent dans des sens opposés : leurs vitesses s'additionnent. Elles s'écartent à environ 9,67 + 14,5 ≈ 24 mm/an, soit environ 2 cm/an. Une limite en divergence, une dorsale, les sépare donc.", {
+        entetes: ["Station", "Sens", "Vitesse"],
+        lignes: [
+         ["Reykjavik", "vers l'ouest", "9,67 mm/an"],
+         ["Höfn", "vers l'est", "environ 14 à 15 mm/an (24 cm en 16 à 17 ans)"]
+        ]
+      }]
+     ],
+     suite: "Les frontières où les plaques s'écartent et celles où elles se rapprochent présentent-elles les mêmes caractéristiques géologiques ?"
+    },
+    {
+     type: "Activité", tag: "Activité 2", titre: "Les zones de divergence et de convergence",
+     doc: {
+      intro: "Les plaques lithosphériques s'écartent à certaines frontières et se rapprochent à d'autres. Ces deux types de frontières présentent-ils les mêmes caractéristiques géologiques ?",
+      cherche: "On cherche à reconnaître une zone de divergence et une zone de convergence à partir de leurs caractéristiques.",
+      consigne: "Caractériser les zones de divergence et de convergence à partir de leurs marqueurs topographiques, thermiques et sismiques.",
+      csTitre: "Pour vous aider",
+      cs: [
+       ["1", "Documents 1 et 2 : comparer la position des dorsales et celle des zones de flux géothermique élevé."],
+       ["2", "Document 3 : décrire la position et la profondeur des foyers sismiques dans les trois contextes (dorsale Atlantique Sud, chaîne himalayenne, cordillère des Andes)."],
+       ["3", "Construire sur votre copie un tableau comparatif (dorsale, subduction, collision) selon trois critères : topographie, flux géothermique, séismes."],
+       ["4", "Conclure en indiquant comment reconnaître une zone de divergence d'une zone de convergence."]
+      ]
+     },
+     resume: "À partir de cartes du relief des fonds océaniques, du flux géothermique et de la profondeur des foyers sismiques, on a comparé une dorsale (Atlantique Sud), une zone de subduction (Andes) et une zone de collision (Himalaya) dans un tableau.",
+     retenir: [
+      "Les frontières de plaques correspondent à des contextes géologiques particuliers.",
+      "Les zones de divergence, les dorsales océaniques, présentent un relief sous-marin, un flux géothermique élevé et des séismes superficiels.",
+      "Les zones de convergence sont les zones de subduction (fosse océanique, séismes de plus en plus profonds) et les zones de collision (chaîne de montagnes, séismes dispersés et peu profonds)."
+     ],
+     etapes: [
+      ["Les dorsales et le flux géothermique", "Les dorsales, au milieu de l'Atlantique, du Pacifique et de l'océan Indien, coïncident avec les bandes où le flux dépasse 150 mW.m⁻², alors que la moyenne des océans est de 100 mW.m⁻². Au niveau des dorsales, beaucoup plus de chaleur s'échappe de l'intérieur de la Terre qu'ailleurs."],
+      ["Les foyers sismiques dans les trois contextes", "Dorsale Atlantique Sud : foyers à moins de 50 km, alignés le long de l'axe. Chaîne himalayenne : foyers dispersés sur une très large zone, superficiels ou de profondeur moyenne. Cordillère des Andes : la profondeur des foyers augmente de l'océan vers le continent, de moins de 50 km à plus de 250 km."],
+      ["Tableau comparatif", "", {
+        entetes: ["Critère", "Divergence : dorsale", "Convergence : subduction", "Convergence : collision"],
+        lignes: [
+         ["Topographie", "chaîne de montagnes sous-marine au milieu de l'océan", "fosse océanique profonde le long de la côte, bordée par une chaîne de montagnes (Andes)", "grande chaîne de montagnes continentale (Himalaya), sans fosse"],
+         ["Flux géothermique", "très élevé (> 150 mW.m⁻²), le long d'une bande étroite", "faible au niveau de la fosse ; anomalies plus dispersées et moins étendues qu'aux dorsales", "pas d'anomalie nette (proche de la moyenne des continents)"],
+         ["Séismes", "foyers superficiels (< 50 km), alignés le long de l'axe", "foyers de plus en plus profonds de l'océan vers le continent (> 250 km)", "foyers dispersés sur une large zone, superficiels à moyens, aucun profond"]
+        ]
+      }],
+      ["Conclusion", "Aux dorsales, où les plaques divergent, on trouve une chaîne sous-marine, un flux très élevé et des séismes superficiels alignés. Aux frontières en convergence, on trouve soit une fosse avec des séismes de plus en plus profonds (subduction), soit une chaîne de montagnes avec des séismes dispersés (collision). On reconnaît donc le type de frontière à ses marqueurs topographiques, thermiques et sismiques."]
+     ],
+     suite: "Le GPS mesure le déplacement actuel des plaques. Comment mesurer leur déplacement au cours des derniers millions d'années ? (TP)"
+    },
+    {
+     type: "TP", tag: "TP 1", titre: "Le cap du compas",
+     doc: {
+      intro: "Jack Sparrow a retrouvé la carte de Calypso, mais aux coordonnées indiquées il n'y a qu'un volcan en éruption ! Son compas lui donne un cap… mais pas la distance. Géologues du Black Pearl, retrouvez le coffre du mort et sa clé avant Davy Jones, grâce aux indices cachés dans les roches.",
+      cherche: "On cherche à mesurer le déplacement des plaques lithosphériques au cours des derniers millions d'années, pour trouver le cap et la distance à parcourir.",
+      consigne: "Ordre de mission : à l'aide de Tectoglob3D et des documents, déterminer le cap et la distance à parcourir pour retrouver le coffre du mort et sa clé, en expliquant comment les roches permettent de mesurer le déplacement des plaques lithosphériques. Votre compte rendu doit contenir : la carte de Calypso complétée ; vos calculs ; une explication argumentée.",
+      postes: [
+       {titre: "Étape 1 : Le coffre du mort (océan Pacifique)",
+        materiel: ["1 ordinateur avec le logiciel Tectoglob3D", "1 calculatrice, des crayons de couleur", "la carte de Calypso, à compléter au fur et à mesure", "les documents 1 à 3"],
+        faire: ["Lire les documents 1 et 3.", "Menu « Données affichées / Effacer tous les calques ». Cliquer sur la loupe, saisir les coordonnées de la carte de Calypso (document 1), cocher « Ajouter un repère » et le nommer Calypso. Zoomer et décrire le relief autour du repère.", "Lire le document 2. Placer de la même façon trois repères : Kauai, Nihoa et Midway. Les placer aussi sur la carte de Calypso et noter leur âge dans le journal de navigation.", "Menu « Actions / Mesurer une distance » : cliquer sur le repère Calypso, puis sur un volcan. Noter la distance à vol d'oiseau et l'azimut. Recommencer pour les deux autres volcans.", "Calculer la vitesse de la plaque Pacifique pour chaque volcan, puis la vitesse moyenne. Comparer les azimuts au cap du compas (document 1).", "Calculer la distance parcourue par l'île du coffre depuis sa naissance. Avec « Mesurer une distance », chercher le point situé à cette distance dans le cap du compas, relever ses coordonnées et placer l'île sur la carte."],
+        note: "Aide : 1 km/Ma = 1 mm/an."},
+       {titre: "Étape 2 : La clé (océan Atlantique)",
+        materiel: ["le logiciel Tectoglob3D", "la carte de Calypso", "les documents 1 et 4"],
+        faire: ["Lire le document 4.", "Saisir les coordonnées où Calypso a jeté la clé (document 1) et créer le repère Clé. Menu « Données affichées / Autres données / Anomalies magnétiques » : décrire la disposition des bandes de part et d'autre de la dorsale.", "« Effacer tous les calques », puis « Données affichées / Cartes géologiques / Age du plancher océanique ». En survolant le globe, l'âge du plancher s'affiche en haut.", "Menu « Actions / Profil de l'âge du plancher océanique » : cliquer environ 1 000 km à l'ouest du repère Clé, puis 1 000 km à l'est. Décrire le profil obtenu.", "Mesurer la distance entre le repère Clé et la limite du plancher âgé de 10 Ma, à l'ouest puis à l'est. Calculer la vitesse d'écartement de chaque côté, puis placer la position actuelle de la clé sur la carte."]},
+       {titre: "Étape 3 : Le trésor",
+        materiel: ["la carte de Calypso"],
+        faire: ["Compléter la partie « Le trésor » de la carte : vitesses comparées et message pour Jack."]}
+      ]
+     },
+     resume: "Avec Tectoglob3D, on a mesuré le déplacement de la plaque Pacifique grâce à l'âge des volcans alignés à partir du point chaud d'Hawaï, puis l'écartement des plaques de l'Atlantique Sud grâce aux anomalies magnétiques et à l'âge du plancher océanique. Ces vitesses ont permis de retrouver le coffre et sa clé.",
+     retenir: [
+      "Les points chauds, les anomalies magnétiques et l'âge des fonds océaniques mesurent le déplacement des plaques lithosphériques à l'échelle des temps géologiques.",
+      "Leur symétrie de part et d'autre des dorsales montre que la lithosphère océanique s'y forme puis s'en écarte : c'est l'expansion océanique.",
+      "Les mesures GPS donnent les vitesses actuelles, du même ordre : quelques cm par an."
+     ],
+     etapes: [
+      ["L'alignement de volcans dans le Pacifique", "Autour du repère Calypso (le volcan actif Kīlauea), une longue file d'îles et de monts sous-marins est orientée vers l'ouest-nord-ouest. L'âge des volcans augmente avec la distance au volcan actif."],
+      ["La vitesse de la plaque Pacifique", "Vitesse = distance ÷ âge. Par exemple, pour Kauai : 530 km ÷ 5,1 Ma ≈ 104 km/Ma, soit 104 mm/an ou 10,4 cm/an. Les azimuts correspondent au cap du compas (300°) : c'est la direction du déplacement de la plaque au-dessus du point chaud fixe. Valeurs mesurées dans Tectoglob3D, à quelques % près.", {
+        entetes: ["Volcan", "Âge", "Distance", "Azimut", "Vitesse"],
+        lignes: [
+         ["Kauai", "5,1 Ma", "≈ 530 km", "≈ 305°", "≈ 10,4 cm/an"],
+         ["Nihoa", "7,2 Ma", "≈ 800 km", "≈ 302°", "≈ 11,1 cm/an"],
+         ["Midway", "27,7 Ma", "≈ 2 450 km", "≈ 298°", "≈ 8,8 cm/an"],
+         ["Moyenne", "", "", "≈ 300°", "≈ 10 cm/an"]
+        ]
+      }],
+      ["L'île du coffre", "Distance = vitesse × durée = 100 km/Ma × 10 Ma = 1 000 km. Au cap 300° depuis le repère Calypso, on arrive près de l'île Necker (23,6° N ; 164,7° O), dont le basalte est daté de 10,3 Ma. Le coffre est trouvé."],
+      ["Les bandes et l'âge du plancher de l'Atlantique", "Les anomalies magnétiques forment des bandes parallèles à l'axe de la dorsale, symétriques de part et d'autre. Le profil d'âge est en « V » : le plancher est très jeune à l'axe et de plus en plus âgé quand on s'en éloigne. Les deux plaques s'écartent de la dorsale : elles divergent."],
+      ["La vitesse d'écartement et la clé", "À l'ouest : 170 km ÷ 10 Ma = 17 km/Ma ≈ 1,7 cm/an. À l'est : 210 km ÷ 10 Ma = 21 km/Ma ≈ 2,1 cm/an. L'écartement total est d'environ 3,8 cm/an. Une lecture à ± 20 km près est acceptée. Le compas indique l'est : la clé a été emportée avec le plancher, à environ 200 km à l'est de l'axe, vers 31,0° S ; 11,6° O."],
+      ["Le trésor : comparer les méthodes", "L'âge des volcans d'un point chaud, les anomalies magnétiques et l'âge du plancher sont trois méthodes indépendantes. Elles donnent des vitesses de quelques cm/an depuis des millions d'années, du même ordre que les mesures GPS actuelles (environ 2 cm/an en Islande). La plaque Pacifique se déplace plus vite que l'écartement de l'Atlantique."]
+     ]
+    }
+   ],
+
+   essentiel: {
+    intro: {texte: [
+     "Dans la partie 2b, l'étude des ondes sismiques et de la température a montré que la lithosphère est une enveloppe rigide, posée sur une asthénosphère moins rigide. Il reste à savoir si cette enveloppe est d'un seul tenant, et si elle se déplace."
+    ]},
+    sections: [
+     {titre: "Une lithosphère découpée en plaques mobiles", blocs: [
+      {prob: "On cherche à montrer que la lithosphère est découpée en plaques mobiles et à caractériser leurs mouvements."},
+      {act: 0},
+      "Les séismes ne sont pas répartis au hasard à la surface du globe : ils forment des bandes étroites qui entourent de grandes zones presque sans séismes. Ces bandes soulignent les limites des **[[plaques lithosphériques|plaque lithosphérique]]**. La lithosphère est donc découpée en plaques rigides, qui ne se déforment qu'à leurs frontières.",
+      "Les mesures géodésiques, par [[GPS]] ou par laser, quantifient le mouvement actuel de ces plaques. La position d'une station fixée au sol est suivie au cours du temps : on en déduit la direction, le sens et la vitesse du déplacement de la plaque qui la porte. Cette vitesse est de quelques centimètres par an.",
+      "À leurs frontières, deux plaques peuvent s'écarter l'une de l'autre : c'est la **[[divergence]]**. Elles peuvent aussi se rapprocher : c'est la **[[convergence]]**."
+     ]},
+     {titre: "Les marqueurs des zones de divergence et de convergence", blocs: [
+      {prob: "On cherche à reconnaître une zone de divergence et une zone de convergence à partir de leurs caractéristiques."},
+      {act: 1},
+      "Les frontières de plaques correspondent à des contextes géologiques particuliers. On les reconnaît à leurs marqueurs : le relief, les séismes, les roches et le [[flux géothermique]], c'est-à-dire la quantité de chaleur qui s'échappe de la surface.",
+      "Les zones de divergence sont les **[[dorsales océaniques|dorsale océanique]]**, de longues chaînes de montagnes volcaniques sous-marines. Des basaltes et des gabbros s'y sont mis en place récemment. Le flux géothermique y est élevé, et les séismes, superficiels, sont alignés le long de l'axe.",
+      "Les zones de convergence sont de deux types. Dans une zone de **[[subduction]]**, comme le long des Andes, une [[fosse océanique]] borde le continent, et les foyers des séismes sont de plus en plus profonds de l'océan vers le continent. Dans une zone de **[[collision]]**, comme l'Himalaya, deux continents se rencontrent : on observe une grande chaîne de montagnes, sans fosse, et des séismes dispersés et peu profonds.",
+      {table: {
+        legende: "Reconnaître une frontière de plaques à ses marqueurs",
+        entetes: ["Marqueur", "Dorsale (divergence)", "Subduction (convergence)", "Collision (convergence)"],
+        lignes: [
+         ["Relief", "chaîne de montagnes sous-marine", "fosse océanique, bordée par une chaîne de montagnes", "chaîne de montagnes continentale, sans fosse"],
+         ["Flux géothermique", "très élevé", "faible au niveau de la fosse", "proche de la moyenne des continents"],
+         ["Séismes", "superficiels, alignés le long de l'axe", "de plus en plus profonds vers le continent", "dispersés, peu profonds"]
+        ]
+      }}
+     ]},
+     {titre: "Mesurer le déplacement passé des plaques", blocs: [
+      {prob: "On cherche à mesurer le déplacement des plaques lithosphériques au cours des derniers millions d'années."},
+      {act: 2},
+      "Un **[[point chaud]]** est une zone de volcanisme considérée comme fixe, sous une plaque mobile. La plaque qui passe au-dessus porte un alignement de volcans, comme l'archipel d'Hawaï : plus un volcan est éloigné du point chaud, plus il est âgé. L'alignement donne la direction du déplacement, et l'âge des volcans permet d'en calculer la vitesse.",
+      "En refroidissant, les basaltes des dorsales enregistrent la direction du champ magnétique terrestre, qui s'est inversé de nombreuses fois au cours du temps. Le plancher océanique présente ainsi des **[[anomalies magnétiques|anomalie magnétique]]**, disposées en bandes parallèles à la dorsale et symétriques de part et d'autre de son axe.",
+      "L'âge du plancher océanique augmente lui aussi de façon symétrique quand on s'éloigne de la dorsale, tout comme l'âge des sédiments déposés directement sur les basaltes. La lithosphère océanique se forme donc à la dorsale, puis s'en écarte : c'est l'**[[expansion océanique]]**.",
+      "Ces méthodes indépendantes donnent des vitesses de quelques centimètres par an depuis des millions d'années, du même ordre que les vitesses actuelles mesurées par GPS."
+     ]}
+    ]
+   },
+
+   flashcards: [
+    ["Plaque lithosphérique", "Morceau rigide et mobile de la lithosphère, qui ne se déforme qu'à ses frontières."],
+    ["GPS", "Système de satellites qui permet de suivre la position d'une station et de mesurer le déplacement actuel d'une plaque."],
+    ["Divergence", "Mouvement de deux plaques qui s'écartent l'une de l'autre."],
+    ["Convergence", "Mouvement de deux plaques qui se rapprochent l'une de l'autre."],
+    ["Dorsale océanique", "Chaîne de montagnes volcanique sous-marine, à la frontière de deux plaques en divergence."],
+    ["Subduction", "Type de convergence marqué par une fosse océanique et des séismes de plus en plus profonds."],
+    ["Collision", "Type de convergence où deux continents se rencontrent : une chaîne de montagnes se forme."],
+    ["Fosse océanique", "Dépression étroite et très profonde du fond océanique, au niveau d'une zone de subduction."],
+    ["Flux géothermique", "Quantité de chaleur qui s'échappe de la surface de la Terre."],
+    ["Point chaud", "Zone de volcanisme considérée comme fixe, sous une plaque mobile."],
+    ["Anomalie magnétique", "Variation du champ magnétique mesurée au-dessus du plancher océanique, due à l'aimantation des basaltes."],
+    ["Expansion océanique", "Formation de lithosphère océanique à la dorsale, qui s'en écarte ensuite de chaque côté."]
+   ],
+
+   qcm: [
+    {n: 1, q: "Une plaque lithosphérique est :", o: ["un morceau rigide et mobile de la lithosphère", "un morceau de croûte qui flotte sur un océan de magma", "une partie liquide du manteau", "un continent entouré d'eau"], r: 0, e: "Elle comprend la croûte et la partie supérieure du manteau, et ne se déforme qu'à ses frontières."},
+    {n: 1, q: "Les limites des plaques sont soulignées par :", o: ["les séismes", "les côtes des continents", "les frontières entre les climats", "les bassins sédimentaires"], r: 0, e: "Les séismes sont concentrés en bandes étroites, aux frontières des plaques."},
+    {n: 1, q: "Les plaques lithosphériques se déplacent à une vitesse de l'ordre de :", o: ["quelques centimètres par an", "quelques mètres par an", "quelques kilomètres par an", "quelques centimètres par million d'années"], r: 0, e: "Les mesures GPS et les données géologiques donnent le même ordre de grandeur."},
+    {n: 1, q: "Deux plaques qui s'écartent l'une de l'autre sont en :", o: ["divergence", "convergence", "subduction", "collision"], r: 0, e: "La subduction et la collision sont deux types de convergence."},
+    {n: 1, q: "Une dorsale océanique est :", o: ["une chaîne de montagnes volcanique sous-marine", "une fosse étroite et très profonde, le long d'un continent", "une plaine située au fond de l'océan", "une île volcanique isolée"], r: 0, e: "C'est une frontière de plaques en divergence."},
+    {n: 1, q: "La rencontre de deux continents correspond à une zone de :", o: ["collision", "subduction", "divergence", "expansion océanique"], r: 0, e: "Elle est marquée par une grande chaîne de montagnes, comme l'Himalaya."},
+    {n: 1, q: "Un point chaud est :", o: ["une zone de volcanisme considérée comme fixe", "une frontière entre deux plaques en convergence", "une zone où le flux géothermique est nul", "un séisme très superficiel"], r: 0, e: "La plaque qui passe au-dessus porte un alignement de volcans."},
+    {n: 2, q: "Le GPS permet de connaître :", o: ["le déplacement actuel des plaques", "le déplacement des plaques il y a 10 millions d'années", "l'âge du plancher océanique", "la profondeur des foyers sismiques"], r: 0, e: "Le déplacement passé se mesure avec les points chauds, les anomalies magnétiques et l'âge du plancher océanique."},
+    {n: 2, q: "Au niveau d'une dorsale, les séismes sont :", o: ["superficiels et alignés le long de l'axe", "de plus en plus profonds vers le continent", "dispersés sur une très large zone continentale", "absents"], r: 0, e: "Les séismes de plus en plus profonds sont caractéristiques des zones de subduction."},
+    {n: 2, q: "Une zone de subduction se reconnaît à :", o: ["une fosse océanique et des séismes de plus en plus profonds", "une chaîne de montagnes sous-marine et un flux géothermique très élevé", "une absence totale de séismes", "une plaine abyssale"], r: 0, e: "C'est une zone de convergence. La chaîne sous-marine et le flux élevé caractérisent une dorsale."},
+    {n: 2, q: "Le flux géothermique est particulièrement élevé :", o: ["le long des dorsales", "au niveau des fosses océaniques", "au centre des continents anciens", "partout, avec la même valeur"], r: 0, e: "Beaucoup plus de chaleur s'échappe de l'intérieur de la Terre au niveau des dorsales qu'ailleurs."},
+    {n: 2, q: "Dans un alignement de volcans lié à un point chaud, les volcans les plus âgés sont :", o: ["les plus éloignés du point chaud", "situés juste au-dessus du point chaud", "répartis au hasard", "toujours au milieu de l'alignement"], r: 0, e: "Formés au-dessus du point chaud, ils ont ensuite été déplacés avec la plaque."},
+    {n: 2, q: "Quand on s'éloigne d'une dorsale, le plancher océanique est :", o: ["de plus en plus âgé, des deux côtés", "de plus en plus jeune, des deux côtés", "plus âgé d'un côté et plus jeune de l'autre", "partout du même âge"], r: 0, e: "Il se forme à la dorsale, puis s'en écarte de chaque côté."},
+    {n: 2, q: "Les anomalies magnétiques du plancher océanique forment des bandes :", o: ["parallèles à la dorsale et symétriques de part et d'autre", "perpendiculaires à la dorsale, d'un seul côté", "circulaires autour des points chauds", "sans organisation particulière par rapport à la dorsale"], r: 0, e: "Les basaltes ont enregistré les inversions du champ magnétique terrestre en refroidissant."},
+    {n: 3, q: "Les bandes d'anomalies magnétiques sont symétriques de part et d'autre d'une dorsale. Cela montre que :", o: ["le plancher se forme à la dorsale, puis s'écarte des deux côtés", "les deux plaques se rapprochent de la dorsale", "le champ magnétique terrestre n'a jamais changé au cours du temps", "la dorsale est un point chaud"], r: 0, e: "C'est l'expansion océanique, qui met en évidence la divergence des plaques."},
+    {n: 3, q: "Une frontière de plaques présente une haute chaîne de montagnes, sans fosse, et des séismes dispersés et peu profonds. Il s'agit d'une zone de :", o: ["collision", "subduction", "divergence", "volcanisme de point chaud"], r: 0, e: "Une zone de subduction présenterait une fosse et des séismes de plus en plus profonds."},
+    {n: 3, q: "L'âge des volcans d'un alignement de point chaud permet de calculer la vitesse d'une plaque, car :", o: ["le point chaud est considéré comme fixe et la plaque se déplace au-dessus", "le point chaud se déplace sous une plaque considérée comme immobile", "tous les volcans se sont formés en même temps", "les volcans s'éloignent les uns des autres"], r: 0, e: "Vitesse = distance entre le volcan et le point chaud ÷ âge du volcan."},
+    {n: 3, q: "Les vitesses calculées avec les roches et celles mesurées par GPS sont du même ordre. On en déduit que les plaques :", o: ["se déplacent de quelques cm par an depuis des millions d'années", "ont commencé à se déplacer récemment", "se déplacent toutes exactement à la même vitesse", "sont aujourd'hui presque immobiles"], r: 0, e: "Des méthodes indépendantes, sur des durées très différentes, donnent des résultats cohérents."}
+   ]
   }
   ]
  }
@@ -3162,7 +3369,7 @@ code: function(){
     for (var j = 0; j < 4; j++){ var b = (a1 + 11.25 + j * 22.5) * Math.PI / 180; h += ctT(60 + Math.cos(b) * 26, 47 + Math.sin(b) * 26, L[j], 6, '#333'); } }
   return h;
 },
-phenotype: function(){ var h = '', c = ['#f0d9b5', '#a8744a', '#5a3a26']; c.forEach(function(k, i){ var x = 26 + i * 34; h += svC(x, 34, 12, k, sk('rgba(0,0,0,.25)', 1)) + svP('M' + (x - 16) + ' 78C' + (x - 16) + ' 56 ' + (x + 16) + ' 56 ' + (x + 16) + ' 78Z', k, sk('rgba(0,0,0,.2)', 1)) + svC(x - 4, 33, 1.4, '#222') + svC(x + 4, 33, 1.4, '#222'); }); return h; },
+phenotype: function(){ var h = svP('M8 80H112', 'none', sk('#6a8a3a', 2)), c = ['#f2f2f2', '#f4a3c0', '#c8325a']; c.forEach(function(k, i){ var x = 26 + i * 34; h += svP('M' + x + ' 80V44', 'none', sk('#4b8f45', 2.4)) + svP('M' + x + ' 64q-10 -2 -12 -10q10 0 12 8Z', '#5aa454'); for (var p = 0; p < 5; p++) h += svG('rotate(' + (p * 72) + ' ' + x + ' 34)', svE(x, 25, 6, 9, k, sk('rgba(0,0,0,.25)', .8))); h += svC(x, 34, 4, '#f2c230'); }); return h + ctT(60, 10, 'même espèce, trois couleurs', 7, '#555'); },
 /* ===== 1f ===== */
 enzyme: function(){ return enzyme(54, 44, 30, '#4fb0a0', 0) + svP('M88 36L100 44L88 52Z', '#f2b83b', sk('#b08020', 1.2)); },
 siteactif: function(){ return enzyme(60, 46, 32, '#4fb0a0', -30) + svC(80, 32, 9, 'none', sk('#ffcf33', 2.4)) + svC(80, 32, 15, 'none', sk('#ffcf33', 1, ' opacity=".5"')) + etoile(98, 14, 5, '#ffcf33'); },
@@ -3196,7 +3403,34 @@ lithosphere: function(){ return couches(0, [[12, '#c98d5c'], [28, '#5e7d2e'], [4
 asthenosphere: function(){ var h = couches(0, [[22, '#5e7d2e'], [62, '#b8602e']]); for (var i = 0; i < 4; i++) h += svP('M4 ' + (36 + i * 12) + 'C30 ' + (30 + i * 12) + ' 50 ' + (42 + i * 12) + ' 80 ' + (36 + i * 12) + 'S110 ' + (32 + i * 12) + ' 116 ' + (36 + i * 12), 'none', sk('rgba(255,200,140,.5)', 2)); return h + ctT(60, 14, 'lithosphère', 7, '#fff') + ctT(60, 80, 'moins rigide', 7, '#fff'); },
 lvz: function(){ return svR(0, 0, 120, 84, 0, '#f6f2ea') + ctL(14, 6, 14, 80, '#555', 1.4) + ctL(14, 6, 110, 6, '#555', 1.4) + svP('M30 6L32 20L76 22L80 36L72 46L78 58L82 80', 'none', sk('#e8505b', 3)) + svR(14, 38, 96, 14, 0, 'rgba(232,80,91,.15)') + ctT(90, 48, 'LVZ', 9, '#c33') + ctT(60, 4.5, 'vitesse →', 5, '#555') + ctT(8, 44, 'z', 7, '#555'); },
 foyer: function(){ return svR(0, 0, 120, 84, 0, '#d8ecf6') + svR(0, 20, 120, 64, 0, '#b99a6a') + svC(60, 58, 12, 'none', sk('#e8282f', 1.6)) + svC(60, 58, 22, 'none', sk('#e8282f', 1.2, ' opacity=".6"')) + svC(60, 58, 34, 'none', sk('#e8282f', 1, ' opacity=".35"')) + etoile(60, 58, 7, '#e8282f') + svP('M60 20v26', 'none', sk('#555', 1, ' stroke-dasharray="2 2"')) + svC(60, 20, 3, '#555') + ctT(84, 16, 'épicentre', 7, '#555'); },
-rigidite: function(){ return bloc3d(14, 36, 34, 30, 12, '#bdb3a8', '#9a8f84', '#857a70') + fleche(20, 18, 34, 30, '#e8282f', 2) + svP('M68 66C68 54 76 50 86 50S104 54 104 66Z', '#6aa9e8', sk('#3a6fd8', 1.4)) + vague(70, 58, 32, 2, 2, '#fff', 1.2) + ctT(31, 80, 'rigide', 8, '#555') + ctT(86, 80, 'liquide', 8, '#3a6fd8'); }
+rigidite: function(){ return bloc3d(14, 36, 34, 30, 12, '#bdb3a8', '#9a8f84', '#857a70') + fleche(20, 18, 34, 30, '#e8282f', 2) + svP('M68 66C68 54 76 50 86 50S104 54 104 66Z', '#6aa9e8', sk('#3a6fd8', 1.4)) + vague(70, 58, 32, 2, 2, '#fff', 1.2) + ctT(31, 80, 'rigide', 8, '#555') + ctT(86, 80, 'liquide', 8, '#3a6fd8'); },
+/* ===== 2b, suite ===== */
+conduction: function(){ var h = svR(10, 30, 100, 24, 4, '#8f8f95', sk('#555', 1.2)), c = ['#e8282f', '#ea5a2f', '#ee8a3a', '#f2b83b', '#d9d08a', '#a9c4d8']; c.forEach(function(k, i){ h += svR(11 + i * 16.4, 31, 16.4, 22, 0, k); for (var j = 0; j < 2; j++) h += svC(19 + i * 16.4, 37 + j * 10, 2.6, 'rgba(255,255,255,.75)'); }); return h + ctT(18, 22, 'chaud', 8, '#c33') + ctT(102, 22, 'froid', 8, '#3a6a8a') + fleche(34, 18, 82, 18, '#e8282f', 2) + ctT(60, 72, 'sans déplacement de matière', 7, '#555'); },
+convection: function(){ return svR(8, 8, 104, 66, 4, '#f0c08a', sk('#8a4a20', 1.4)) + svR(8, 66, 104, 8, 2, '#e8282f') + svR(8, 8, 104, 6, 2, '#6aa9e8') + svP('M60 60V26Q60 20 52 20H32Q24 20 24 28V50', 'none', sk('#c33', 3)) + svP('M60 60V26Q60 20 68 20H88Q96 20 96 28V50', 'none', sk('#c33', 3)) + fleche(24, 44, 24, 58, '#3a6fd8', 3) + fleche(96, 44, 96, 58, '#3a6fd8', 3) + fleche(60, 50, 60, 30, '#e8282f', 3) + ctT(60, 82, 'avec déplacement de matière', 7, '#555'); },
+gradientgeo: function(){ var h = couches(0, [[21, '#d9b48a'], [21, '#e09a62'], [21, '#e07a42'], [21, '#d8502e']]); return h + svR(27, 8, 9, 58, 4.5, '#fff', sk('#555', 1.2)) + svC(31.5, 68, 8, '#e8282f', sk('#555', 1.2)) + svR(29.5, 28, 4, 38, 2, '#e8282f') + fleche(100, 10, 100, 74, '#fff', 2.4) + ctT(68, 32, '+ 30 °C', 10, '#fff') + ctT(68, 46, 'par km', 9, '#fff'); },
+geotherme: function(){ return svR(0, 0, 120, 84, 0, '#f6f2ea') + svR(16, 10, 98, 18, 0, 'rgba(94,125,46,.25)') + ctL(16, 10, 112, 10, '#555', 1.4) + ctL(16, 10, 16, 80, '#555', 1.4) + svP('M16 10C40 16 62 22 70 30C76 44 82 62 88 80', 'none', sk('#e8282f', 3)) + ctT(64, 7, 'température →', 6, '#555') + ctT(8, 46, 'z', 8, '#555') + ctT(92, 22, 'conduction', 6, '#4a6a20') + ctT(44, 58, 'convection', 7, '#a8562a'); },
+tomographie: function(){ var id = 'cto', r = ctRng(107); return svC(60, 42, 38, '#e9dcc4', sk('#555', 1.4)) + '<clipPath id="' + id + '"><circle cx="60" cy="42" r="37"/></clipPath><g clip-path="url(#' + id + ')">' + svP(blobPath(40, 24, 24, 13, r), '#3a6fd8', ' opacity=".8"') + svP(blobPath(84, 56, 22, 14, r), '#e8505b', ' opacity=".8"') + svP(blobPath(78, 20, 14, 9, r), '#e8505b', ' opacity=".55"') + svP(blobPath(34, 58, 14, 10, r), '#3a6fd8', ' opacity=".55"') + '</g>' + svC(60, 42, 15, '#8a8f96', sk('#555', 1)) + ctT(12, 80, '+ vite', 6, '#3a6fd8') + ctT(107, 80, '− vite', 6, '#c33'); },
+gutenberg: function(){ return svC(60, 42, 39, '#6f8f3a', sk('#444', 1.2)) + svC(60, 42, 22, '#f0a03a', sk('#ffe14a', 3.4)) + ctT(60, 15, 'manteau', 7, '#fff') + ctT(60, 45, 'noyau', 8, '#5a2a08') + ctL(79, 53, 96, 74, '#444', 1.2) + ctT(98, 81, '2 900 km', 7, '#444'); },
+zoneombre: function(){ var p = function(a, r){ a = (a - 90) * Math.PI / 180; return f1(60 + Math.cos(a) * r) + ' ' + f1(42 + Math.sin(a) * r); }; var h = svC(60, 42, 36, '#d9c79a', sk('#555', 1.4)) + svP('M60 42L' + p(108, 36) + 'A36 36 0 0 1 ' + p(142, 36) + 'Z', 'rgba(40,40,60,.6)') + svP('M60 42L' + p(218, 36) + 'A36 36 0 0 1 ' + p(252, 36) + 'Z', 'rgba(40,40,60,.6)') + svC(60, 42, 19, '#f0a03a', sk('#8a5a10', 1)); [50, 80, 105].forEach(function(a){ h += svP('M60 6Q' + p(a / 2, 22) + ' ' + p(a, 36), 'none', sk('#3a6fd8', 1.6)) + svP('M60 6Q' + p(-a / 2, 22) + ' ' + p(-a, 36), 'none', sk('#3a6fd8', 1.6)); }); return h + etoile(60, 6, 6, '#e8282f') + ctT(104, 78, 'ombre', 7, '#333'); },
+graine: function(){ return svC(60, 42, 39, '#e88a2a') + svC(60, 42, 30, '#f2a63a') + svC(60, 42, 19, '#ffe9a8', sk('#c98a10', 2)) + svE(53, 34, 7, 4, 'rgba(255,255,255,.8)') + ctT(60, 48, 'solide', 8, '#7a4a08') + ctT(60, 74, 'liquide', 7, '#fff'); },
+prem: function(){ return svR(0, 0, 120, 84, 0, '#f6f2ea') + svR(54, 8, 34, 70, 0, 'rgba(240,160,58,.28)') + svR(88, 8, 24, 70, 0, 'rgba(255,217,74,.4)') + ctL(12, 78, 114, 78, '#555', 1.4) + ctL(12, 78, 12, 8, '#555', 1.4) + svP('M12 62L22 48L54 20V58L88 36V32H112', 'none', sk('#3a6fd8', 2.6)) + svP('M12 70L22 60L54 48V78M88 66H112', 'none', sk('#e8505b', 2.6)) + ctT(40, 22, 'P', 9, '#3a6fd8') + ctT(40, 64, 'S', 9, '#c33'); },
+noyauext: function(){ return svC(60, 42, 39, '#6f8f3a') + svC(60, 42, 29, '#f0902a', sk('#b85a10', 1.4)) + svC(60, 42, 11, '#ffe9a8', sk('#c98a10', 1.4)) + svP('M38 42a22 22 0 0 1 10 -18M82 42a22 22 0 0 1 -10 18M48 60a22 22 0 0 1 -9 -10M72 24a22 22 0 0 1 9 10', 'none', sk('#ffe0a0', 2.4)) + ctT(60, 66, 'fer liquide', 6.5, '#5a2a08'); },
+/* ===== 2c ===== */
+plaque: function(){ return svR(0, 0, 120, 84, 0, '#cfe6f5') + svP('M0 54H120V84H0Z', '#b8602e') + svP('M4 34H56L50 54H4Z', '#5e7d2e', sk('#33461a', 1.4)) + svP('M4 34H56L54 40H4Z', '#c98d5c') + svP('M64 34H116V54H58Z', '#5e7d2e', sk('#33461a', 1.4)) + svP('M64 34H116V40H62Z', '#4d4f52') + fleche(40, 22, 16, 22, '#e8282f', 2.4) + fleche(80, 22, 104, 22, '#e8282f', 2.4) + ctT(60, 74, 'asthénosphère', 8, '#fff'); },
+gps: function(){ return svR(0, 0, 120, 84, 0, '#1d2348') + speck(ctRng(114), 22, ['#fff'], 1, [2, 2, 116, 44]) + svP('M0 84V68Q60 52 120 68V84Z', '#6f8f3a') + svG('rotate(-18 60 20)', svR(52, 14, 16, 12, 2, '#d9dde4', sk('#666', 1)) + svR(26, 15, 22, 10, 1, '#3a6fd8', sk('#9fc4ff', 1)) + svR(72, 15, 22, 10, 1, '#3a6fd8', sk('#9fc4ff', 1))) + svP('M60 30L60 48', 'none', sk('#ffcf33', 1.8, ' stroke-dasharray="3 3"')) + svP('M50 72L60 58L70 72M60 58v-4', 'none', sk('#eee', 2)) + svE(60, 53, 9, 3.4, '#fff', sk('#777', 1)); },
+divergence: function(){ return svR(0, 0, 120, 84, 0, '#2a6a96') + svP('M0 84V50L44 44L58 34V84ZM120 84V50L76 44L62 34V84Z', '#4d4f52', sk('#26272a', 1.4)) + svP('M58 34h4l3 50H55Z', '#ff7a2a') + fleche(44, 66, 14, 66, '#ffcf33', 3) + fleche(76, 66, 106, 66, '#ffcf33', 3) + ctT(60, 20, 'elles s\'écartent', 8, '#fff'); },
+convergence: function(){ return svR(0, 0, 120, 84, 0, '#cfe6f5') + svP('M0 46H58L50 74H0Z', '#4d4f52', sk('#26272a', 1.4)) + svP('M120 40H70L60 46L54 74H120Z', '#c98d5c', sk('#7a4a24', 1.4)) + fleche(12, 60, 42, 60, '#ffcf33', 3) + fleche(108, 58, 78, 58, '#fff', 3) + ctT(60, 22, 'elles se rapprochent', 8, '#3a4a6a'); },
+fosse: function(){ return svR(0, 0, 120, 84, 0, '#8ec5e8') + svP('M0 12H120V84H0Z', '#1f4f7a') + svP('M0 34H120V84H0Z', 'rgba(8,20,50,.45)') + svP('M0 40L36 42L50 50L58 78L66 48L84 24L100 8L120 4V84H0Z', '#5a5048', sk('#2c2723', 1.4)) + fleche(58, 18, 58, 66, '#ffcf33', 2) + ctT(34, 30, '11 000 m', 8, '#fff'); },
+subduction: function(){ return svR(0, 0, 120, 84, 0, '#cfe6f5') + svR(0, 30, 120, 54, 0, '#b8602e') + svP('M0 22H56V32H0Z', '#2a6a96') + svP('M56 32L70 24L84 10L94 22L120 22V46H64Z', '#c98d5c', sk('#7a4a24', 1.2)) + svP('M0 32H52C64 34 78 52 92 84H72C62 60 54 46 46 46H0Z', '#4d4f52', sk('#26272a', 1.4)) + svC(60, 42, 2.4, '#ffe14a') + svC(70, 54, 2.4, '#ffb02a') + svC(79, 68, 2.4, '#ff3a2a') + fleche(10, 39, 34, 39, '#fff', 2.4); },
+collision: function(){ return svR(0, 0, 120, 84, 0, '#cfe6f5') + svR(0, 62, 120, 22, 0, '#6f8f3a') + svP('M0 40H34L46 24L56 8L64 20L74 12L86 32L92 40H120V62H84L60 76L36 62H0Z', '#c98d5c', sk('#7a4a24', 1.4)) + svP('M50 18L56 8L61 16L56 19ZM69 16L74 12L78 18L73 20Z', '#fff') + svP('M36 50Q48 36 60 50T84 50M36 58Q48 46 60 60T84 58', 'none', sk('#7a4a24', 1.6)) + fleche(6, 51, 30, 51, '#e8282f', 2.8) + fleche(114, 51, 90, 51, '#e8282f', 2.8); },
+fluxgeo: function(){ var h = svR(0, 0, 120, 84, 0, '#eaf2f8') + couches(48, [[12, '#c98d5c'], [12, '#e07a42'], [12, '#d8502e']]); [[18, 34], [39, 30], [60, 12], [81, 30], [102, 34]].forEach(function(p){ h += fleche(p[0], 62, p[0], p[1], '#e8282f', p[1] < 20 ? 5 : 2.6); }); return h + ctT(22, 14, 'chaleur', 8, '#c33'); },
+pointchaud: function(){ return svR(0, 0, 120, 84, 0, '#cfe6f5') + svR(0, 24, 120, 12, 0, '#2a6a96') + svR(0, 50, 120, 34, 0, '#b8602e') + svP('M10 36L18 30L26 36ZM34 36L45 24L56 36ZM64 36L82 12L100 36Z', '#5a5048', sk('#2c2723', 1.2)) + svR(0, 36, 120, 14, 0, '#4d4f52') + svP('M76 84C76 66 80 60 81 14H83C84 60 92 66 92 84Z', '#ff5a1a') + svP('M78 14Q82 2 86 14Z', '#ffcf33') + fleche(60, 43, 22, 43, '#fff', 2.4) + ctT(42, 72, 'fixe', 8, '#fff') + fleche(52, 69, 72, 69, '#fff', 1.4); },
+anomag: function(){ var h = '', w = [7, 10, 6, 12, 8, 13], x = 60; w.forEach(function(k, i){ var c = i % 2 ? '#f4f1e8' : '#2f3a5a'; h += svR(x, 8, k, 62, 0, c) + svR(120 - x - k, 8, k, 62, 0, c); x += k; }); return h + svR(4, 8, 112, 62, 0, 'none', sk('#333', 1.4)) + ctL(60, 4, 60, 74, '#e8282f', 2.6) + ctT(60, 82, 'axe de la dorsale', 7, '#c33'); },
+expansion: function(){ var h = svR(0, 0, 120, 40, 0, '#2a6a96') + svR(0, 62, 120, 22, 0, '#b8602e'), c = ['#f2643a', '#f2a03a', '#f2d24a', '#7fbf5a', '#3f9fb8', '#3a5fb0']; c.forEach(function(k, i){ h += svR(60 + i * 10, 40 + i, 10, 22, 0, k, sk('rgba(0,0,0,.25)', .6)) + svR(50 - i * 10, 40 + i, 10, 22, 0, k, sk('rgba(0,0,0,.25)', .6)); }); return h + svP('M54 40L60 32L66 40Z', '#f2643a') + svP('M57 84L59 40H61L63 84Z', '#ff3a1a') + fleche(46, 26, 12, 26, '#fff', 2.6) + fleche(74, 26, 108, 26, '#fff', 2.6) + ctT(60, 14, 'jeune au centre, âgé au bord', 7, '#fff') + ctT(24, 79, 'âgé', 7, '#fff') + ctT(96, 79, 'âgé', 7, '#fff'); },
+andes: function(){ return svR(0, 0, 120, 84, 0, '#f6cfa8') + svC(96, 18, 9, '#ffe07a') + svP('M22 84L46 34L56 44L72 16L86 40L98 32L120 60V84Z', '#8a6a5a', sk('#4a362c', 1.4)) + svP('M64 30L72 16L80 30L75 28L71 33L68 28ZM41 44L46 34L52 41L47 43Z', '#fff') + svP('M70 16q-4 -8 2 -12q8 2 4 12Z', 'rgba(120,110,110,.6)') + svP('M0 66H26Q34 72 30 84H0Z', '#2a6a96') + svP('M4 72q5 -3 10 0t10 0', 'none', sk('#9fd0ee', 1.4)); },
+himalaya: function(){ return svR(0, 0, 120, 84, 0, '#9fc8ea') + svP('M0 70L20 40L34 52L58 8L80 44L92 30L120 66V84H0Z', '#5f6f8a', sk('#34405a', 1.4)) + svP('M0 70L20 40L26 46L20 54L12 56ZM42 37L58 8L73 33L66 30L58 40L50 32ZM85 38L92 30L104 46L96 43Z', '#fff') + svP('M0 84V74Q40 62 70 74T120 72V84Z', '#4a5f3a') + ctL(58, 8, 58, 0, '#b08020', 1.2) + svP('M58 0l8 2.5l-8 2.5Z', '#e8282f'); },
+hawaii: function(){ return svR(0, 0, 120, 84, 0, '#2d2350') + svC(20, 14, 5, '#f4f1e8') + svP('M0 70C30 68 44 34 54 30H68C78 34 92 66 120 70V84H0Z', '#3a2f35', sk('#1c1518', 1.4)) + svP('M54 30Q50 12 58 4Q60 12 63 2Q72 14 68 30Z', '#ff6a1a') + svP('M58 30Q56 18 61 12Q66 20 64 30Z', '#ffd23f') + svP('M60 30C58 44 70 48 64 60S74 72 72 84', 'none', sk('#ff6a1a', 4)) + svP('M56 32C48 46 52 52 42 64', 'none', sk('#ff8a3a', 2.6)) + svP('M0 78H120V84H0Z', '#16486e'); },
+islande: function(){ return svR(0, 0, 120, 84, 0, '#bcd8ea') + svP('M0 36L26 28L52 34V84H0ZM120 36L96 26L68 34V84H120Z', '#5a5a52', sk('#2e2e2a', 1.4)) + svP('M0 36L26 28L52 34V40L26 35L0 42ZM120 36L96 26L68 34V40L96 33L120 42Z', '#6fa04a') + svP('M52 60H68V84H52Z', '#3a8fb8') + fleche(44, 60, 14, 60, '#ffcf33', 2.8) + fleche(76, 60, 106, 60, '#ffcf33', 2.8) + ctT(60, 16, '≈ 2 cm par an', 8, '#33506a'); }
 };
 
 /* Liste des cartes. IMPORTANT : ne jamais changer le numéro (1er champ) d'une carte existante,
@@ -3312,27 +3546,99 @@ var CARTES = [
  [99, 'n', 'E', '2b', "Moho", 'moho', "Limite entre la croûte et le manteau : les ondes accélèrent."],
  [100, 'n', 'R', '2b', "Lithosphère", 'lithosphere', "Enveloppe rigide : la croûte et le haut du manteau."],
  [101, 'n', 'R', '2b', "Asthénosphère", 'asthenosphere', "Manteau moins rigide, sous la lithosphère."],
- [102, 'n', 'E', '2b', "Zone de moindre vitesse", 'lvz', "Zone du manteau où les ondes ralentissent."]
+ [102, 'n', 'E', '2b', "Zone de moindre vitesse", 'lvz', "Zone du manteau où les ondes ralentissent."],
+ [103, 'n', 'C', '2b', "Conduction", 'conduction', "La chaleur passe de proche en proche, sans déplacement de matière. C'est lent."],
+ [104, 'n', 'C', '2b', "Convection", 'convection', "La chaleur est transportée par la matière qui se déplace, comme dans le manteau."],
+ [105, 'n', 'C', '2b', "Gradient géothermique", 'gradientgeo', "La température augmente d'environ 30 °C par km près de la surface."],
+ [106, 'n', 'R', '2b', "Géotherme", 'geotherme', "Courbe de la température de la Terre en fonction de la profondeur."],
+ [107, 'n', 'R', '2b', "Tomographie sismique", 'tomographie', "Les ondes révèlent les zones plus chaudes ou plus froides du manteau."],
+ [108, 'n', 'R', '2b', "Zone d'ombre sismique", 'zoneombre', "Zone où aucune onde P directe n'arrive : c'est la trace du noyau."],
+ [109, 'n', 'E', '2b', "Discontinuité de Gutenberg", 'gutenberg', "Limite entre le manteau et le noyau, vers 2 900 km de profondeur."],
+ [110, 'r', 'R', '2b', "Noyau externe", 'noyauext', "Enveloppe liquide, surtout faite de fer : les ondes S ne la traversent pas."],
+ [111, 'r', 'L', '2b', "Graine", 'graine', "Le cœur solide de la Terre, à partir de 5 150 km de profondeur."],
+ [112, 'n', 'E', '2b', "Modèle PREM", 'prem', "La carte d'identité de l'intérieur de la Terre, du sol jusqu'au centre."],
+ /* ----- 2c ----- */
+ [113, 'n', 'C', '2c', "Plaque lithosphérique", 'plaque', "Morceau rigide et mobile de la lithosphère."],
+ [114, 'n', 'C', '2c', "GPS", 'gps', "Des satellites suivent une station au sol : on mesure le déplacement de sa plaque."],
+ [115, 'n', 'C', '2c', "Divergence", 'divergence', "Deux plaques s'écartent l'une de l'autre, comme aux dorsales."],
+ [116, 'n', 'C', '2c', "Convergence", 'convergence', "Deux plaques se rapprochent : subduction ou collision."],
+ [117, 'n', 'C', '2c', "Flux géothermique", 'fluxgeo', "Chaleur qui s'échappe de la surface de la Terre, très forte aux dorsales."],
+ [118, 'r', 'R', '2c', "Fosse océanique", 'fosse', "La plus profonde, celle des Mariannes, atteint environ 11 000 m."],
+ [119, 'n', 'R', '2c', "Subduction", 'subduction', "Zone de convergence : une fosse et des séismes de plus en plus profonds."],
+ [120, 'n', 'R', '2c', "Collision", 'collision', "Deux continents se rencontrent : une chaîne de montagnes se forme."],
+ [121, 'n', 'E', '2c', "Point chaud", 'pointchaud', "Volcanisme considéré comme fixe, sous une plaque qui se déplace."],
+ [122, 'n', 'E', '2c', "Anomalies magnétiques", 'anomag', "Des bandes symétriques de part et d'autre de la dorsale, gravées dans les basaltes."],
+ [123, 'n', 'L', '2c', "Expansion océanique", 'expansion', "La lithosphère océanique se forme à la dorsale, puis s'en écarte de chaque côté."],
+ [124, 'r', 'C', '2c', "Cordillère des Andes", 'andes', "Chaîne de montagnes qui borde une zone de subduction, en Amérique du Sud."],
+ [125, 'r', 'E', '2c', "Himalaya", 'himalaya', "Née de la collision de deux continents, elle porte l'Everest, à plus de 8 800 m."],
+ [126, 'r', 'L', '2c', "Kīlauea", 'hawaii', "Volcan très actif d'Hawaï, au-dessus d'un point chaud."],
+ [127, 'r', 'R', '2c', "Islande", 'islande', "Une île posée sur une dorsale : ses deux côtés s'écartent d'environ 2 cm par an."]
 ];
 
 /* ================================================================
    Classeur de cartes : sauvegarde, boosters, affichage
    Sauvegarde sur l'appareil (clé « svt_cartes ») : une mise à jour du site ne l'efface pas.
+   {id, j : identité et jour de départ (dans le code), n : boosters quotidiens ouverts, c : {numéro : [nombre, shiny]}, vu : code affiché}
    ================================================================ */
-/* Interrupteur : false = classeur de cartes caché (bouton d'accueil, livre du décor, bonus QCM). Mettre true pour l'activer. */
+/* Interrupteur : false = classeur de cartes caché (bouton d'accueil, livre du décor). Mettre true pour l'activer. */
 var CT_ACTIF = false;
 var CT_THEMES = {v: ['Être vivant', 'Êtres vivants'], r: ['Roche et Terre', 'Roches et Terre'], n: ['Notion', 'Notions']};
 var CT_RAR = {C: ['Commune', 1], R: ['Rare', 2], E: ['Épique', 3], L: ['Légendaire', 4]};
 var CT_ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 var CT_F = {f: 'all', mine: false};
-function ctLoad(){ var s = store('cartes'); if (!s || typeof s !== 'object') s = {}; if (!s.c || typeof s.c !== 'object') s.c = {}; return s; }
-function ctSave(s){ store('cartes', s); }
+/* ---------- Code personnel ----------
+   Le code (ex. RENARD-K7MX-P4QA) ne change jamais. Il contient la date de départ de l'élève et un nombre au hasard :
+   le booster de chaque jour en découle, donc retaper le code redonne toutes les cartes.
+   NE JAMAIS MODIFIER après la mise en ligne : CT_J0, CT_MOTS (ni l'ordre), CT_ALPH, ctTirage, ni la rareté d'une carte.
+   Pour ajouter des cartes ou changer les chances : ajouter une ligne à CT_LOTS, avec une date à venir.
+   [à partir de cette date, dernier numéro de carte, chances des cartes 1 à 4 [L, E, R], chances de la 5e carte [L, E], chance shiny] */
+var CT_J0 = Date.UTC(2026, 11, 1);
+var CT_LOTS = [
+  ['2026-12-01', 127, [.015, .075, .25], [.05, .23], .05]
+];
+var CT_MOTS = ['RENARD','LOUTRE','HIBOU','LYNX','CASTOR','FAUCON','TORTUE','REQUIN','BALEINE','DAUPHIN','PIEUVRE','HOMARD','CRABE','MEDUSE','CORAIL','OURSIN','AMMONITE','GRANITE','BASALTE','GABBRO','OLIVINE','QUARTZ','GRENAT','SAPHIR','RUBIS','AMBRE','JADE','TOPAZE','VOLCAN','GEYSER','GLACIER','CRATERE','COMETE','METEORE','CHENE','ERABLE','BOULEAU','SAPIN','CEDRE','FOUGERE','MOUSSE','LICHEN','LEVURE','TULIPE','ORCHIDEE','LAVANDE','CACTUS','BAMBOU','ABEILLE','LIBELLULE','SCARABEE','CIGALE','FOURMI','LEZARD','GECKO','IGUANE','CAMELEON','PANDA','KOALA','ZEBRE','GIRAFE','BISON','LOUP','OURS'];
+var ctMem = null;
+function ctHasard(){ try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] & 0x3FFFFFFF; } catch(e){ return Math.floor(Math.random() * 0x40000000); } }
+function ctLoad(){
+  var s = store('cartes') || ctMem;
+  if (!s || typeof s !== 'object' || !s.c || typeof s.id !== 'number') s = {id: ctHasard(), j: ctJour(ctToday()), n: 0, c: {}};
+  return s;
+}
+function ctSave(s){ ctMem = s; store('cartes', s); }
 function ctToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-function ctDispo(s){ var t = ctToday(), n = 0; if (s.d !== t) n++; if (s.b === t && s.bu !== t) n++; return n; }
-function ctBonus(){ var s = ctLoad(), t = ctToday(); if (s.b === t) return false; s.b = t; ctSave(s); return true; }
+function ctJour(t){ var p = t.split('-'); return Math.max(0, Math.min(1023, Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - CT_J0) / 864e5))); }
+function ctAttente(s){ return Math.max(0, ctJour(ctToday()) - s.j + 1 - s.n); } /* boosters quotidiens pas encore ouverts */
+function ctDispo(s){ return ctAttente(s); }
+function ctMix(a, b){ var h = Math.imul(a ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(b + 1, 0xC2B2AE35); h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D); h = Math.imul(h ^ (h >>> 12), 0x297A2D39); return (h ^ (h >>> 15)) >>> 0; }
+function ctIdCode(s){ /* 6 bits de mot, 10 bits de date, 24 bits au hasard, 6 bits de contrôle */
+  var m = (s.id >>> 24) & 63, r = s.id & 0xFFFFFF, bits = [], o = '', i;
+  var put = function(v, n){ for (var k = n - 1; k >= 0; k--) bits.push((v >>> k) & 1); };
+  put(r, 24); put((s.j ^ r) & 1023, 10); put(ctMix(s.id, s.j) & 63, 6);
+  for (i = 0; i < 40; i += 5) o += CT_ALPH[bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]];
+  return CT_MOTS[m] + '-' + o.slice(0, 4) + '-' + o.slice(4);
+}
+function ctIdLire(code){
+  var x = String(code || '').toUpperCase(); if (x.normalize) x = x.normalize('NFD');
+  x = x.replace(/[^A-Z0-9]/g, '');
+  var m = CT_MOTS.indexOf(x.slice(0, -8)), c = x.slice(-8), bits = [], i, k;
+  if (m < 0) return null;
+  for (i = 0; i < 8; i++){ var v = CT_ALPH.indexOf(c[i]); if (v < 0) return null; for (k = 4; k >= 0; k--) bits.push((v >> k) & 1); }
+  var get = function(a, n){ var w = 0; for (var q = a; q < a + n; q++) w = w * 2 + bits[q]; return w; };
+  var r = get(0, 24), j = (get(24, 10) ^ r) & 1023, id = m * 0x1000000 + r;
+  return (ctMix(id, j) & 63) === get(34, 6) ? {id: id, j: j} : null;
+}
+function ctLot(j){ var l = CT_LOTS[0]; CT_LOTS.forEach(function(x){ if (ctJour(x[0]) <= j) l = x; }); return l; }
+function ctBoosterJour(s, k){ return ctTirage(ctRng(ctMix(s.id, s.j + k)), ctLot(s.j + k)); }
+function ctAjoute(s, tir){ tir.forEach(function(x){ var e = s.c[x.c[0]] || [0, 0]; x.neuf = !e[0]; e[0]++; if (x.shiny) e[1]++; s.c[x.c[0]] = e; }); }
+/* Collection refaite à partir du code : tous les boosters des jours passés ; celui du jour reste à ouvrir */
+function ctRefaire(o){
+  var s = {id: o.id, j: o.j, n: Math.max(0, ctJour(ctToday()) - o.j), c: {}, vu: 1};
+  for (var k = 0; k < s.n; k++) ctAjoute(s, ctBoosterJour(s, k));
+  return s;
+}
 function ctNum(n){ return ('00' + n).slice(-3); }
 function ctParts(){ var ids = {}; NIVEAUX.forEach(function(n){ n.chapitres.forEach(function(ch){ (ch.parties || []).filter(visible).forEach(function(p){ ids[p.id] = 1; }); }); }); return ids; }
-function ctPool(){ var ids = ctParts(); return CARTES.filter(function(c){ return ids[c[3]]; }); }
+function ctPool(){ var ids = ctParts(), max = ctLot(ctJour(ctToday()))[1]; return CARTES.filter(function(c){ return c[0] <= max && ids[c[3]]; }); }
 function ctGet(no){ for (var i = 0; i < CARTES.length; i++) if (CARTES[i][0] === +no) return CARTES[i]; return null; }
 function ctArt(c){ try { return CT_ART[c[5]](c[0]); } catch(e){ return ''; } }
 
@@ -3341,7 +3647,7 @@ function ctCarte(c, o){
   o = o || {};
   var ra = CT_RAR[c[2]], gem = new Array(ra[1] + 1).join('◆');
   return '<div class="cc ra-' + c[2] + ' th-' + c[1] + (o.shiny ? ' shiny' : '') + (o.mini ? ' mini' : '') + '" data-no="' + c[0] + '"><div class="cc-in">'
-    + '<div class="cc-top"><span class="cc-nom">' + esc(c[4]) + '</span><span class="cc-gem" aria-label="' + ra[0] + '">' + (o.shiny ? '<b class="cc-sh">★</b>' : '') + gem + '</span></div>'
+    + '<div class="cc-top' + (c[4].length > 15 || /\S{11}/.test(c[4]) ? ' long' : '') + '"><span class="cc-nom" lang="fr">' + esc(c[4]) + '</span><span class="cc-gem" aria-label="' + ra[0] + '">' + (o.shiny ? '<b class="cc-sh">★</b>' : '') + gem + '</span></div>'
     + '<div class="cc-art"><svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + ctArt(c) + '</svg></div>'
     + (o.mini ? '' : '<div class="cc-type">' + CT_THEMES[c[1]][0] + ' · partie ' + esc(c[3]) + '</div><p class="cc-txt">' + esc(c[6]) + '</p>')
     + '<div class="cc-foot"><span>' + ra[0] + (o.shiny ? ' · shiny' : '') + '</span><span>' + ctNum(c[0]) + '</span></div>'
@@ -3363,44 +3669,51 @@ function ctPack(){
 var CT_LIVRE = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6c4-2 8-2 11 1v20c-3-3-7-3-11-1Z" fill="#c9a227"/><path d="M27 6c-4-2-8-2-11 1v20c3-3 7-3 11-1Z" fill="#e0bd4a"/><rect x="18.5" y="9" width="6" height="8" rx="1" fill="#fff" stroke="#8a6a1a"/><rect x="8" y="10" width="5" height="7" rx="1" fill="#fff" stroke="#8a6a1a"/><path d="M16 7v20" stroke="#8a6a1a" stroke-width="1.2"/></svg>';
 
 /* ---------- Tirage d'un booster ---------- */
-function ctTirage(){
-  var pool = ctPool(), par = {C: [], R: [], E: [], L: []}, ordre = ['L', 'E', 'R', 'C'], out = [], deja = {};
+function ctTirage(rnd, lot){
+  var pool = CARTES.filter(function(c){ return c[0] <= lot[1]; }).sort(function(a, b){ return a[0] - b[0]; });
+  var par = {C: [], R: [], E: [], L: []}, out = [], deja = {}, p = lot[2], q = lot[3];
   pool.forEach(function(c){ par[c[2]].push(c); });
   for (var i = 0; i < 5; i++){
-    var x = Math.random(), ra = i < 4 ? (x < .015 ? 'L' : x < .09 ? 'E' : x < .34 ? 'R' : 'C') : (x < .05 ? 'L' : x < .28 ? 'E' : 'R');
-    var k = ordre.indexOf(ra); while (k < 3 && !par[ordre[k]].length) k++;
-    var lst = par[ordre[k]].length ? par[ordre[k]] : pool, c = null;
-    for (var t = 0; t < 4; t++){ c = lst[Math.floor(Math.random() * lst.length)]; if (!deja[c[0]]) break; }
+    var x = rnd(), ra = i < 4 ? (x < p[0] ? 'L' : x < p[0] + p[1] ? 'E' : x < p[0] + p[1] + p[2] ? 'R' : 'C') : (x < q[0] ? 'L' : x < q[0] + q[1] ? 'E' : 'R');
+    var lst = par[ra], c = null;
+    for (var t = 0; t < 4; t++){ c = lst[Math.floor(rnd() * lst.length)]; if (!deja[c[0]]) break; }
     deja[c[0]] = 1;
-    out.push({c: c, shiny: Math.random() < .05});
+    out.push({c: c, shiny: rnd() < lot[4]});
   }
   out.sort(function(a, b){ return CT_RAR[a.c[2]][1] - CT_RAR[b.c[2]][1]; });
   return out;
 }
-
-/* ---------- Code de sauvegarde (cartes obtenues et shiny, sans les doublons) ---------- */
-function ctCode(s){
-  var n = 0, bits = [], out = '', sum = 0;
-  CARTES.forEach(function(c){ if (c[0] > n) n = c[0]; });
-  for (var i = 1; i <= n; i++){ var e = s.c[i]; bits.push(e && e[0] ? 1 : 0, e && e[1] ? 1 : 0); }
-  while (bits.length % 5) bits.push(0);
-  for (var j = 0; j < bits.length; j += 5){ var v = 0; for (var k = 0; k < 5; k++) v = v * 2 + bits[j + k]; out += CT_ALPH[v]; }
-  for (var q = 0; q < out.length; q++) sum = (sum + (CT_ALPH.indexOf(out[q]) + 1) * (q + 7)) % 1024;
-  out = CT_ALPH[sum >> 5] + CT_ALPH[sum & 31] + out;
-  return out.replace(/(.{5})/g, '$1-').replace(/-$/, '');
+/* ---------- Affichage du code personnel ---------- */
+function ctMsg(m){ var e = $('ctMsg'); if (e) e.textContent = m; }
+function ctSauvHtml(s){
+  return '<section class="ct-save" id="ctSauv">' + (s.vu ? '<h2>Mon code personnel</h2><p class="ct-code" id="ctMonCode">' + ctIdCode(s) + '</p>'
+      + '<p>Fais une capture d\'écran de ce code et garde-la. Il est à toi et ne change jamais : si tu perds tes cartes ou si tu changes d\'appareil, retape-le pour les retrouver.</p>'
+    : '<h2>Ton code personnel</h2><p>Tu le recevras en ouvrant ton premier booster. Tu as déjà un code ? Retape-le ici pour retrouver tes cartes.</p>')
+    + '<details class="ct-plus"' + (s.vu ? '' : ' open') + '><summary>Retrouver mes cartes avec mon code</summary>'
+    + '<div class="ct-row"><input type="text" id="ctIn" placeholder="Exemple : RENARD-K7MX-P4QA" aria-label="Code personnel" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn" id="ctRest">Retrouver</button></div></details>'
+    + '<p id="ctMsg" class="ct-etat" role="status"></p></section>';
 }
-function ctDecode(code){
-  var x = String(code || '').toUpperCase().replace(/[\s-]/g, ''), sum = 0, res = {};
-  if (x.length < 4) return null;
-  var ck = x.slice(0, 2), body = x.slice(2);
-  for (var q = 0; q < body.length; q++){ var ix = CT_ALPH.indexOf(body[q]); if (ix < 0) return null; sum = (sum + (ix + 1) * (q + 7)) % 1024; }
-  if (CT_ALPH[sum >> 5] + CT_ALPH[sum & 31] !== ck) return null;
-  var bits = [];
-  for (var i = 0; i < body.length; i++){ var v = CT_ALPH.indexOf(body[i]); for (var k = 4; k >= 0; k--) bits.push((v >> k) & 1); }
-  for (var no = 1; no * 2 <= bits.length; no++){ if (bits[(no - 1) * 2]) res[no] = [1, bits[(no - 1) * 2 + 1]]; }
-  return res;
+function ctSauvInit(){
+  $('ctRest').onclick = function(){
+    var r = ctIdLire($('ctIn').value), s = ctLoad();
+    if (!r || r.j > ctJour(ctToday())){ ctMsg('Ce code n\'est pas valide. Vérifie chaque caractère : il n\'y a jamais de 0, de 1, de O ni de I dans les deux derniers groupes.'); return; }
+    if (s.vu && r.id === s.id && r.j === s.j){ ctMsg('C\'est déjà le code de ce classeur.'); return; }
+    var fin = function(){
+      var s2 = ctRefaire(r); ctSave(s2); ctFermer(); renderCartes();
+      var n = Object.keys(s2.c).length; ctMsg(n ? 'Tes ' + n + ' cartes sont revenues.' : 'C\'est bien ton code. Ton premier booster t\'attend.');
+    };
+    if (!s.vu){ fin(); return; }
+    var o = ctModal('<div class="ct-lien"><h2>Changer de collection ?</h2><p>Le classeur de cet appareil a un autre code : <b>' + ctIdCode(s) + '</b>. Il sera remplacé. Garde une capture d\'écran de ce code si tu veux pouvoir y revenir.</p><div class="ct-nav"><button type="button" class="btn" data-x>Annuler</button><button type="button" class="btn solid" id="ctOk">Remplacer</button></div></div>');
+    o.querySelector('[data-x]').onclick = ctFermer; $('ctOk').onclick = fin;
+  };
 }
-
+/* Premier booster : l'élève reçoit son code et doit en faire une capture d'écran */
+function ctMontrerCode(suite){
+  var s = ctLoad(); ctSave(s);
+  var o = ctModal('<div class="ct-lien ct-mon"><h2>Voici ton code personnel</h2><p class="ct-code">' + ctIdCode(s) + '</p><p><b>Fais une capture d\'écran maintenant.</b> Ce code est à toi et ne changera jamais. Il te redonnera tes cartes si tu les perds ou si tu changes d\'appareil. Ne le partage pas.</p><div class="ct-nav"><button type="button" class="btn" data-x>J\'ai déjà un code</button><button type="button" class="btn solid" id="ctOk">C\'est fait, ouvrir mon booster</button></div></div>');
+  o.querySelector('[data-x]').onclick = function(){ ctFermer(); $('ctIn').focus(); };
+  $('ctOk').onclick = function(){ s.vu = 1; ctSave(s); suite(); };
+}
 /* ---------- Page du classeur ---------- */
 function renderCartes(){
   var s = ctLoad(), dispo = ctDispo(s), pool = ctPool(), own = 0, sh = 0;
@@ -3409,9 +3722,9 @@ function renderCartes(){
   var h = '<div class="view ct"><header class="hero ct-head"><p class="kicker">Collection</p><h1>Mon classeur de cartes</h1>'
     + '<p class="ct-prog"><b>' + own + '</b> / ' + pool.length + ' cartes' + (sh ? ' · <b>' + sh + '</b> shiny' : '') + '</p><div class="ct-bar"><span style="width:' + pct + '%"></span></div></header>';
   h += '<section class="ct-boost"><div class="ct-pk">' + ctPack() + '</div><div class="ct-bt">'
-    + (dispo ? '<h2>' + (dispo > 1 ? 'Deux boosters t\'attendent !' : 'Un booster t\'attend !') + '</h2><p>5 cartes, dont au moins une rare. Certaines sont shiny…</p><button type="button" class="btn solid" id="ctOpen">Ouvrir le booster</button>'
-             : '<h2>Booster du jour ouvert</h2><p>Reviens demain pour un nouveau booster.</p>')
-    + '<p class="ct-astuce">Booster bonus : réussis un QCM d\'au moins 10 questions avec 80 % de bonnes réponses (une fois par jour).</p></div></section>';
+    + (dispo ? '<h2>' + (dispo > 1 ? dispo + ' boosters t\'attendent !' : 'Un booster t\'attend !') + '</h2><p>5 cartes, dont au moins une rare. Certaines sont shiny…</p><button type="button" class="btn solid" id="ctOpen">Ouvrir le booster</button>'
+             : '<h2>Booster du jour ouvert</h2><p>Reviens demain pour un nouveau booster. Si tu sautes un jour, il t\'attendra.</p>')
+    + '</div></section>' + ctSauvHtml(s);
   var F = [['all', 'Toutes'], ['v', 'Êtres vivants'], ['r', 'Roches et Terre'], ['n', 'Notions']];
   h += '<div class="ct-filtres">' + F.map(function(f){ return '<button type="button" class="ct-chip' + (CT_F.f === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('')
     + '<button type="button" class="ct-chip ct-mine' + (CT_F.mine ? ' on' : '') + '" data-mine>Seulement mes cartes</button></div>';
@@ -3424,22 +3737,12 @@ function renderCartes(){
   });
   h += '</div>';
   if (CT_F.mine && !vis.some(function(c){ return s.c[c[0]] && s.c[c[0]][0]; })) h += '<p class="muted" style="text-align:center">Aucune carte ici pour l\'instant.</p>';
-  h += '<section class="ct-save"><h2>Code de sauvegarde</h2><p>Tes cartes sont enregistrées sur cet appareil. Garde ce code (photo, note, message à toi-même) pour retrouver ta collection sur un autre appareil ou si tu effaces les données du navigateur. Les doublons ne sont pas gardés dans le code.</p>'
-    + '<div class="ct-row"><button type="button" class="btn" id="ctMk">Afficher mon code</button></div><div id="ctCodeBox"></div>'
-    + '<div class="ct-row"><input type="text" id="ctIn" placeholder="Colle ou tape un code ici" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="ctRest">Restaurer</button></div><p id="ctMsg" class="muted" role="status"></p></section>';
   app.innerHTML = h + '</div>';
   app.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ CT_F.f = b.dataset.f; renderCartes(); }; });
   app.querySelector('[data-mine]').onclick = function(){ CT_F.mine = !CT_F.mine; renderCartes(); };
   app.querySelectorAll('.ct-slot[data-no]').forEach(function(b){ b.onclick = function(){ ctDetail(+b.dataset.no); }; });
   if ($('ctOpen')) $('ctOpen').onclick = ctOuvrir;
-  $('ctMk').onclick = function(){ $('ctCodeBox').innerHTML = '<p class="ct-code" tabindex="0">' + ctCode(ctLoad()) + '</p>'; };
-  $('ctRest').onclick = function(){
-    var r = ctDecode($('ctIn').value), m = $('ctMsg');
-    if (!r){ m.textContent = 'Ce code n\'est pas valide. Vérifie chaque caractère.'; return; }
-    var s2 = ctLoad(), nb = 0;
-    Object.keys(r).forEach(function(no){ if (!ctGet(no)) return; var e = s2.c[no] || [0, 0]; if (!e[0]){ e[0] = 1; nb++; } if (r[no][1] && !e[1]) e[1] = 1; s2.c[no] = e; });
-    ctSave(s2); renderCartes(); $('ctMsg').textContent = nb ? nb + ' carte' + (nb > 1 ? 's' : '') + ' récupérée' + (nb > 1 ? 's' : '') + '.' : 'Ta collection contenait déjà toutes ces cartes.';
-  };
+  ctSauvInit();
 }
 
 /* ---------- Carte en grand ---------- */
@@ -3481,11 +3784,14 @@ function ctDetail(no){
 
 /* ---------- Ouverture d'un booster ---------- */
 function ctOuvrir(){
-  var s = ctLoad(), t = ctToday();
-  if (s.d !== t) s.d = t; else if (s.b === t && s.bu !== t) s.bu = t; else return;
-  var tir = ctTirage();
-  tir.forEach(function(x){ var e = s.c[x.c[0]] || [0, 0]; x.neuf = !e[0]; e[0]++; if (x.shiny) e[1]++; s.c[x.c[0]] = e; });
+  var s = ctLoad(), tir;
+  if (!s.vu){ ctMontrerCode(ctOuvrir); return; }
+  if (ctAttente(s)){ tir = ctBoosterJour(s, s.n); s.n++; }
+  else return;
+  ctAjoute(s, tir);
   s.o = (s.o || 0) + 1; ctSave(s);
+  /* demande au navigateur de ne pas effacer la collection (Firefox afficherait une question : on évite) */
+  try { if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(function(){}); } catch(e){}
   var o = ctModal('<div class="ct-stage"><button type="button" class="bp" id="bp" aria-label="Ouvrir le booster">' + ctPack() + '</button><p class="ct-hint">Touche le booster pour l\'ouvrir</p></div>', 'ct-boostov');
   var ouvert = false;
   $('bp').onclick = function(){
@@ -3494,7 +3800,7 @@ function ctOuvrir(){
     setTimeout(function(){
       var h = '<p class="ct-hint">Touche une carte pour la retourner</p><div class="ct-deal">';
       tir.forEach(function(x, k){ h += '<button type="button" class="fc ra-' + x.c[2] + (x.shiny ? ' sh' : '') + '" style="animation-delay:' + (k * .09) + 's" aria-label="Retourner la carte ' + (k + 1) + '"><div class="fc-in"><div class="fc-back"><span>SVT</span></div><div class="fc-front">' + ctCarte(x.c, {mini: true, shiny: x.shiny}) + (x.neuf ? '<span class="fc-new">Nouvelle !</span>' : '') + '</div></div></button>'; });
-      h += '</div><div class="ct-nav"><button type="button" class="btn" id="ctAll">Tout retourner</button><button type="button" class="btn solid" id="ctDone">Ranger dans le classeur</button></div>';
+      h += '</div><div class="ct-nav"><button type="button" class="btn" id="ctAll">Tout retourner</button><button type="button" class="btn solid" id="ctDone">Ranger dans le classeur</button></div>' + '<p class="ct-hint ct-rap">Ton code : ' + ctIdCode(ctLoad()) + '</p>';
       o.querySelector('.ct-stage').innerHTML = h;
       o.querySelectorAll('.fc').forEach(function(b){ b.onclick = function(){ b.classList.add('up'); }; });
       $('ctAll').onclick = function(){ o.querySelectorAll('.fc').forEach(function(b, k){ setTimeout(function(){ b.classList.add('up'); }, k * 140); }); };
@@ -3515,7 +3821,7 @@ function renderNiveau(){
   var n = S.niveau;
   var h = '<div class="view">' + NOEL_BANNIERE + '<header class="home-head"><p class="kicker" style="color:var(--muted)">Sciences de la vie et de la Terre</p><h1>' + esc(n.nom) + '</h1><p class="lead">' + esc(n.intro || '') + '</p></header>'
     + '<div class="home-entries"><div class="mf-entry" id="methCard" role="button" tabindex="0" aria-label="Ouvrir les fiches méthode"><span class="mf-entry-t">Fiches méthode</span><span class="badge-new mf-new">Nouveau</span><span class="mf-entry-go">Ouvrir →</span></div>'
-    + (function(){ if (!CT_ACTIF) return ''; var s = ctLoad(), d = ctDispo(s), own = ctPool().filter(function(c){ return s.c[c[0]] && s.c[c[0]][0]; }).length; return '<div class="mf-entry ct-entry" id="ctCard" role="button" tabindex="0" aria-label="Ouvrir le classeur de cartes">' + CT_LIVRE + '<span class="mf-entry-t">Classeur de cartes</span>' + (d ? '<span class="badge-new mf-new">Booster à ouvrir</span>' : '<span class="ct-cnt">' + own + ' / ' + ctPool().length + '</span>') + '<span class="mf-entry-go">Ouvrir →</span></div>'; })() + '</div>';
+    + (function(){ if (!CT_ACTIF) return ''; var s = ctLoad(), d = ctDispo(s), own = ctPool().filter(function(c){ return s.c[c[0]] && s.c[c[0]][0]; }).length; return '<div class="mf-entry ct-entry" id="ctCard" role="button" tabindex="0" aria-label="Ouvrir le classeur de cartes">' + CT_LIVRE + '<span class="mf-entry-t">Classeur de cartes</span>' + (d ? '<span class="badge-new mf-new">' + d + ' booster' + (d > 1 ? 's' : '') + '</span>' : '<span class="ct-cnt">' + own + ' / ' + ctPool().length + '</span>') + '<span class="mf-entry-go">Ouvrir →</span></div>'; })() + '</div>';
   /* Chapitres repliables : par défaut, seul le dernier chapitre est déplié ; le choix de l'élève est mémorisé */
   var chaps = n.chapitres.filter(function(ch){ return (ch.parties || []).filter(visible).length; });
   var dernierCh = chaps[chaps.length - 1];
@@ -3702,8 +4008,9 @@ function openViewer(p, i){
   var h = '<div class="vw-in' + (tp ? ' ab-tp' : '') + '"><div class="vw-top"><span>' + esc(p.id + ' · ' + a.type) + '</span><button type="button" class="btn" id="vwClose">Fermer</button></div>'
     + '<div class="fr-bar' + (tp ? ' fr-tp' : '') + '"><span class="fr-tag">' + frTag(a) + '</span><span class="fr-t">: ' + esc(a.titre) + '</span></div>';
   if (d.intro || d.cherche) h += '<section class="ab"><h3 class="ab-h">Mise en situation</h3><div class="ab-b">' + (d.intro ? '<p>' + rich(d.intro) + '</p>' : '') + (d.cherche ? '<p class="ab-cherche in">' + esc(d.cherche) + '</p>' : '') + '</div></section>';
-  if (d.cs) h += '<section class="ab"><h3 class="ab-h">' + (d.consigne ? 'Consignes par document' : 'Consignes') + '</h3><div class="ab-cs">' + d.cs.map(function(c){ return '<div class="ab-row"><span class="fr-box">' + esc(c[0]) + '</span><p>' + rich(c[1]) + '</p></div>'; }).join('') + '</div></section>';
-  if (d.consigne) h += '<section class="ab ab-cons"><h3 class="ab-h">' + (d.cs ? 'Consigne générale' : 'Consigne') + '</h3><div class="ab-b"><p>' + rich(d.consigne) + '</p></div></section>';
+  var hCs = !d.cs ? '' : '<section class="ab"><h3 class="ab-h">' + esc(d.csTitre || (d.consigne ? 'Consignes par document' : 'Consignes')) + '</h3><div class="ab-cs">' + d.cs.map(function(c){ return '<div class="ab-row"><span class="fr-box">' + esc(c[0]) + '</span><p>' + rich(c[1]) + '</p></div>'; }).join('') + '</div></section>';
+  var hCo = !d.consigne ? '' : '<section class="ab ab-cons"><h3 class="ab-h">' + (d.cs && !d.csTitre ? 'Consigne générale' : 'Consigne') + '</h3><div class="ab-b"><p>' + rich(d.consigne) + '</p></div></section>';
+  h += d.csTitre ? hCo + hCs : hCs + hCo;
   (d.documents || []).forEach(function(dc){ if (dc.imgs && dc.imgs.length) hasImg = true; });
   if (hasImg) h += '<p class="zoom-hint">Touche un document pour l\'agrandir.</p>';
   (d.documents || []).forEach(function(dc){
@@ -4783,7 +5090,6 @@ function renderQcm(tab, bank, key){
     setKeys(null);
     var pct = Math.round(score / qs.length * 100), bk = key + '_' + lvl;
     if (pct > (store(bk) || 0)) store(bk, pct);
-    var bonusCt = CT_ACTIF && qs.length >= 10 && pct >= 80 && typeof ctBonus === 'function' && ctBonus();
     var msg = pct >= 90 ? 'Excellent !' : pct >= 70 ? 'Très bien, continue.' : pct >= 50 ? 'Pas mal, revois les points ratés.' : "Relis L'essentiel et les flashcards, puis réessaie.";
     var wrong = answers.filter(function(a){ return !a.ok; });
     var det = '';
@@ -4795,13 +5101,11 @@ function renderQcm(tab, bank, key){
     });
     var h = '<div class="panel view center"><div class="score">' + score + ' / ' + qs.length + '</div><p class="muted" style="margin:0">' + pct + ' % · ' + msg + '</p>'
       + '<div class="row" style="justify-content:center;margin:20px 0 10px">' + (wrong.length ? '<button class="btn solid" id="redo">Refaire les ' + wrong.length + ' ratée' + (wrong.length > 1 ? 's' : '') + '</button>' : '') + '<button class="btn" id="again">Nouveau QCM</button></div>'
-      + (bonusCt ? '<div class="ct-gain"><p><b>Booster bonus gagné !</b> Il t\'attend dans ton classeur de cartes.</p><button type="button" class="btn solid" id="ctGo">Ouvrir le classeur</button></div>' : '')
       + '<div style="text-align:left">' + foldable('Voir la correction détaillée', det) + '</div></div>';
     tab.innerHTML = h;
     bindFolds(tab);
     if ($('redo')) $('redo').onclick = function(){ start(wrong.map(function(a){ return a.q; })); };
     $('again').onclick = intro;
-    if ($('ctGo')) $('ctGo').onclick = function(){ go('cartes'); };
   }
   intro();
 }
